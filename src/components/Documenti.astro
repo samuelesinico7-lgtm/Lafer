@@ -1,0 +1,16 @@
+---
+import docs from '../data/documenti.json';
+interface Props { ids?: string[]; gruppo?: string; dati?: typeof docs }
+const { ids, gruppo, dati } = Astro.props;
+const lista = dati ?? (ids ? ids.map((i) => docs.find((d) => d.id === i)!) : docs.filter((d) => d.gruppo === gruppo));
+const peso = (b: number) => (b > 1e6 ? `${(b / 1e6).toLocaleString('it-IT', { maximumFractionDigits: 1 })} MB` : `${Math.round(b / 1e3)} kB`);
+---
+<ul class="docs">
+  {lista.map((d) => (
+    <li data-doc={`${d.titolo} ${d.tipo} ${d.gruppo}`.toLowerCase()} data-tipo={d.tipo}>
+      <a href={d.file} download={`Lafer-${d.id}.pdf`}>{d.titolo}<span class="num">PDF, {d.pagine} {d.pagine === 1 ? 'pagina' : 'pagine'}, {peso(d.byte)}</span>
+        <svg width="18" height="20" viewBox="0 0 18 20" aria-hidden="true"><path d="M9 1v12M4 8.5l5 5 5-5M1 18.5h16" fill="none" stroke="currentColor" stroke-width="1.8" /></svg>
+      </a>
+    </li>
+  ))}
+</ul>

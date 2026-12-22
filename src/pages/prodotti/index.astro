@@ -1,0 +1,91 @@
+---
+import Base from '../../layouts/Base.astro';
+import Porta from '../../components/PortaProdotto.astro';
+import Immagine from '../../components/Immagine.astro';
+import Invito from '../../components/Invito.astro';
+import { divisioni, prodotti, perSlug } from '../../data/prodotti';
+const ordine = [...divisioni.flatMap((d) => d.prodotti), 'inox'].map((s) => perSlug[s]);
+const correnti = [250, 630, 1600, 4000, 6300];
+const usi = [['', 'Tutti gli impieghi'], ['civile', 'Civile'], ['terziario', 'Terziario'], ['industriale', 'Industriale'], ['distribuzione', 'Distribuzione primaria'], ['rinnovabili', 'Fonti rinnovabili'], ['automazione', 'Automazione'], ['motori', 'Controllo motori'], ['it', 'Server e reti'], ['aggressivi', 'Ambienti aggressivi'], ['sbarre', 'Sistemi sbarre']];
+const json = [{ '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: ordine.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.nome, url: `https://www.lafer.com/prodotti/${p.slug}/` })) }];
+---
+<Base titolo="Prodotti | Armadi elettrici e sistemi sbarre Lafer" descrizione="Quick, Slim, Easy, Compact, PW-Tech, PW-Green, Automation, Lafer@ck, ME-Cub, MC-Cub e Smart-Energy: trova la serie per corrente, impiego e grado di protezione." json={json}>
+  <section class="su-lamiera testa">
+    <div class="wrap">
+      <h1 class="t-xxl" data-titolo>Trova il tuo armadio.</h1>
+      <p class="lead" data-sale>Un'unica logica modulare, da 250 a 6300&nbsp;A. Parti dalla corrente che ti serve.</p>
+    </div>
+  </section>
+
+  <section class="catalogo" data-scena="filtro" aria-label="Catalogo">
+    <form class="filtri" data-filtri onsubmit="return false">
+      <div class="wrap">
+        <fieldset class="correnti">
+          <legend class="sr">Corrente nominale necessaria</legend>
+          <label><input type="radio" name="a" value="0" checked /><span>Tutte</span></label>
+          {correnti.map((a) => <label><input type="radio" name="a" value={a} /><span class="num">{a}&nbsp;A</span></label>)}
+        </fieldset>
+        <label class="sel"><span class="sr">Impiego</span><select name="uso">{usi.map(([v, n]) => <option value={v}>{n}</option>)}</select></label>
+        <label class="sel"><span class="sr">Protezione minima</span><select name="ip"><option value="0">Ogni protezione</option><option value="43">Almeno IP43</option><option value="55">IP55</option></select></label>
+        <p class="esito small" role="status" data-esito>{ordine.length} risultati</p>
+      </div>
+    </form>
+    <div class="wrap">
+      <ul class="lista" data-scena="porte" data-lista>
+        {ordine.map((p) => <li data-serie data-a={p.ampere ?? ''} data-uso={p.usi.join(' ')} data-ip={p.ipMax}><Porta p={p} livello="h2" vt /></li>)}
+      </ul>
+      <div class="vuoto" data-vuoto hidden>
+        <p class="t-m">Nessuna serie con questi criteri.</p>
+        <p>Lafer realizza anche esecuzioni speciali: raccontaci cosa ti serve.</p>
+        <div class="azioni"><button class="btn" type="reset" data-azzera>Azzera i filtri</button><a class="btn btn-linea" href="/contatti/#modulo">Richiedi informazioni</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sez express">
+    <div class="wrap griglia">
+      <figure data-par="0"><Immagine nome="express-kit" alt="Un armadio Lafer Express: kit imballato su pallet e armadio montato" sizes="(max-width: 760px) 90vw, 36vw" /></figure>
+      <div class="tx">
+        <h2 class="t-xl" data-titolo>Lafer Express, l'armadio in kit.</h2>
+        <p class="lead" data-sale>Quick, Slim, Easy e Compact arrivano smontati, con istruzioni dettagliate. Meno ingombro in trasporto e in magazzino, tempi di consegna più brevi.</p>
+        <p class="muted" data-sale>Scegli la modalità Express nel menu principale di Fast-One e configura l'armadio.</p>
+        <a class="link" href="/fast-one/" data-sale>Configura con Fast-One</a>
+      </div>
+    </div>
+  </section>
+  <Invito />
+</Base>
+<style>
+  .testa { padding-block: clamp(3rem, 7vw, 7rem) clamp(2rem, 4vw, 3.5rem); }
+  .testa .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 1.5rem 3rem; }
+  h1 { max-width: 7em; } .testa .lead { max-width: 23rem; }
+  .catalogo { background: linear-gradient(var(--lamiera) 14rem, #fff 14rem); }
+  .filtri { position: sticky; top: var(--nav); z-index: 20; background: rgb(241 243 242 / .9); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); border-block: 1px solid var(--linea); }
+  .filtri .wrap { display: flex; align-items: center; gap: .75rem 1.5rem; min-height: 4rem; flex-wrap: wrap; padding-block: .5rem; }
+  fieldset { border: 0; padding: 0; margin: 0; }
+  .correnti { display: flex; gap: 2px; background: #1b1e1d; padding: 2px; border-radius: var(--r); overflow: hidden; }
+  .correnti label { position: relative; cursor: pointer; }
+  .correnti input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+  .correnti span { display: grid; place-items: center; min-width: 4.25rem; height: 2.75rem; padding-inline: .8rem; background: #f7f9f8; font-weight: 520; transition: background-color .25s; white-space: nowrap; }
+  .correnti label:first-child span { border-radius: 6px 0 0 6px; } .correnti label:last-child span { border-radius: 0 6px 6px 0; }
+  .correnti input:checked + span { background: var(--giallo); }
+  .correnti input:focus-visible + span { outline: 3px solid var(--ink); outline-offset: -5px; }
+  .sel { position: relative; }
+  .sel::after { content: ''; position: absolute; right: 1rem; top: 50%; width: .5rem; height: .5rem; border: solid currentColor; border-width: 0 2px 2px 0; transform: translateY(-70%) rotate(45deg); pointer-events: none; }
+  select { appearance: none; height: 3rem; padding: 0 2.5rem 0 1rem; border: 1.5px solid var(--ink); border-radius: var(--r); background: transparent; font-weight: 480; cursor: pointer; }
+  .esito { margin-left: auto; font-weight: 520; }
+  .lista { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(2.5rem, 4.5vw, 4.5rem) var(--gap); padding-block: clamp(2rem, 4vw, 4rem) clamp(3rem, 6vw, 6rem); }
+  .vuoto { padding-block: 5rem 8rem; } .vuoto p + p { margin: .75rem 0 1.5rem; }
+  .express { border-top: 1px solid var(--linea); }
+  .express figure { grid-column: 1 / 6; } .express figure :global(img) { width: 100%; max-width: 28rem; margin-inline: auto; }
+  .tx { grid-column: 6 / 13; align-self: center; } .tx .lead { margin: 1.5rem 0 1rem; max-width: 36rem; } .tx .muted { max-width: 34rem; } .tx .link { margin-top: 1rem; }
+  @media (max-width: 1000px) { .lista { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 760px) {
+    .filtri .wrap { gap: .5rem; padding-block: .6rem; }
+    .correnti { width: 100%; overflow-x: auto; scrollbar-width: none; } .correnti label { flex: 1; } .correnti span { min-width: 3.6rem; padding-inline: .5rem; font-size: .9375rem; }
+    .sel { flex: 1; } select { width: 100%; font-size: .9375rem; padding: 0 1.75rem 0 .75rem; height: 2.75rem; text-overflow: ellipsis; }
+    .esito { display: none; }
+    .express figure, .tx { grid-column: 1 / -1; } .tx { margin-top: 1.5rem; }
+  }
+  @media (max-width: 560px) { .lista { grid-template-columns: 1fr; } }
+</style>

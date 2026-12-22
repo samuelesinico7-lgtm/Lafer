@@ -1,0 +1,20 @@
+---
+// Chiusura comune a tutte le pagine: giallo Lafer pieno, due azioni.
+interface Props { titolo?: string; testo?: string; href?: string; azione?: string; secondaria?: { href: string; testo: string } }
+const { titolo = 'Parliamo del tuo prossimo quadro.', testo = 'Il servizio clienti e l\'ufficio tecnico ti aiutano a scegliere la serie, la configurazione e il sistema sbarre.', href = '/contatti/#modulo', azione = 'Richiedi informazioni', secondaria = { href: '/contatti/?motivo=visita#modulo', testo: 'Prenota una visita' } } = Astro.props;
+---
+<section class="su-giallo invito" aria-labelledby="inv-t">
+  <div class="wrap">
+    <h2 id="inv-t" class="t-xxl" data-titolo>{titolo}</h2>
+    <div class="giu">
+      <p class="lead" data-sale>{testo}</p>
+      <div class="azioni" data-sale="0.08"><a class="btn" href={href}>{azione}</a><a class="btn btn-linea" href={secondaria.href}>{secondaria.testo}</a></div>
+    </div>
+  </div>
+</section>
+<style>
+  .invito { padding-block: clamp(4.5rem, 9vw, 9rem) clamp(3rem, 5vw, 5rem); }
+  h2 { max-width: 9.2em; font-size: clamp(3rem, 9vw, 9.5rem); line-height: .9; }
+  .giu { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 2rem; margin-top: clamp(3rem, 7vw, 7rem); }
+  .lead { max-width: 31rem; }
+</style>

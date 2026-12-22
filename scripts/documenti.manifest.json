@@ -1,0 +1,95 @@
+{
+  "Lafer Group": [
+    ["Catalogo_Generale_Lafer_ITA.pdf","catalogo-generale","Catalogo generale","Catalogo"],
+    ["Company_Profile_Lafer_ITA.pdf","company-profile","Company profile","Profilo"]
+  ],
+  "quick": [
+    ["Depliant_Quick_ITA.pdf","quick-depliant","Dépliant Quick","Dépliant"],
+    ["Catalogo_Tecnico_Quick_ITA.pdf","quick-catalogo-tecnico","Catalogo tecnico Quick","Catalogo tecnico"],
+    ["Datasheet_Quick_ITA.pdf","quick-datasheet","Datasheet Quick","Datasheet"]
+  ],
+  "slim": [
+    ["Depliant_Slim_ITA.pdf","slim-depliant","Dépliant Slim","Dépliant"],
+    ["Catalogo_Tecnico_Slim_ITA.pdf","slim-catalogo-tecnico","Catalogo tecnico Slim","Catalogo tecnico"],
+    ["Datasheet_Slim_ITA.pdf","slim-datasheet","Datasheet Slim","Datasheet"]
+  ],
+  "easy": [
+    ["Depliant_Easy_ITA.pdf","easy-depliant","Dépliant Easy 630","Dépliant"],
+    ["Catalogo_Tecnico_Easy_ITA.pdf","easy-catalogo-tecnico","Catalogo tecnico Easy 630","Catalogo tecnico"],
+    ["Datasheet_Easy_ITA.pdf","easy-datasheet","Datasheet Easy 630","Datasheet"]
+  ],
+  "compact": [
+    ["Depliant_Compact_ITA.pdf","compact-depliant","Dépliant Compact","Dépliant"],
+    ["Depliant_Compact_Pro_ITA.pdf","compact-pro-depliant","Dépliant Compact Pro","Dépliant"],
+    ["Catalogo_Tecnico_Compact_ITA.pdf","compact-catalogo-tecnico","Catalogo tecnico Compact","Catalogo tecnico"],
+    ["Datasheet_Compact_ITA.pdf","compact-datasheet","Datasheet Compact","Datasheet"]
+  ],
+  "pw-tech": [
+    ["Depliant_PW-Tech_ITA.pdf","pw-tech-depliant","Dépliant PW-Tech","Dépliant"],
+    ["Datasheet_PW-Tech_ITA.pdf","pw-tech-datasheet","Datasheet PW-Tech","Datasheet"],
+    ["Modulo_costruzione_pw-tech_ita.pdf","pw-tech-modulo-costruzione","Modulo di costruzione PW-Tech","Modulo"]
+  ],
+  "pw-green": [
+    ["Depliant_PW-Green_ITA.pdf","pw-green-depliant","Dépliant PW-Green","Dépliant"],
+    ["Datasheet_PW-Green_ITA.pdf","pw-green-datasheet","Datasheet PW-Green","Datasheet"],
+    ["Modulo_costruzione_pw-green_ita.pdf","pw-green-modulo-costruzione","Modulo di costruzione PW-Green","Modulo"]
+  ],
+  "automation": [
+    ["Depliant_Automation_ITA.pdf","automation-depliant","Dépliant Automation","Dépliant"],
+    ["Catalogo_Tecnico_Automation_ITA.pdf","automation-catalogo-tecnico","Catalogo tecnico Automation","Catalogo tecnico"],
+    ["Datasheet_Automation_ITA.pdf","automation-datasheet","Datasheet Automation standard","Datasheet"],
+    ["Datasheet_AtticPower_Automation_ITA.pdf","automation-attic-power-datasheet","Datasheet Automation Attic Power","Datasheet"]
+  ],
+  "laferack": [
+    ["Depliant_Rack_ITA.pdf","laferack-depliant","Dépliant Lafer@ck","Dépliant"],
+    ["Catalogo_Tecnico_Rack_ITA.pdf","laferack-catalogo-tecnico","Catalogo tecnico Lafer@ck","Catalogo tecnico"],
+    ["Datasheet_Rack_ITA.pdf","laferack-datasheet","Datasheet Lafer@ck","Datasheet"]
+  ],
+  "me-cub": [
+    ["Depliant_ME-Cub_ITA.pdf","me-cub-depliant","Dépliant ME-Cub","Dépliant"],
+    ["Datasheet_MECUB_2.0_ITA.pdf","me-cub-datasheet","Datasheet ME-Cub 2.0","Datasheet"],
+    ["Modulo_costruzione_me-cub_2.0_ita.pdf","me-cub-modulo-costruzione","Modulo di costruzione ME-Cub 2.0","Modulo"]
+  ],
+  "mc-cub": [
+    ["Depliant_MC-Cub_ITA.pdf","mc-cub-depliant","Dépliant MC-Cub","Dépliant"],
+    ["Datasheet_MCCub_ITA.pdf","mc-cub-datasheet","Datasheet MC-Cub","Datasheet"],
+    ["Modulo_costruzione_mc-cub_ita.pdf","mc-cub-modulo-costruzione","Modulo di costruzione MC-Cub","Modulo"]
+  ],
+  "smart-energy": [
+    ["Depliant_Smart_Energy_Basic_ITA.pdf","smart-energy-basic-depliant","Dépliant Smart-Energy Basic","Dépliant"],
+    ["Depliant_Smart_Energy_Plus_ITA.pdf","smart-energy-plus-depliant","Dépliant Smart-Energy Plus e Alubar","Dépliant"],
+    ["Depliant_Smart_Energy_Copper_ITA.pdf","smart-energy-copper-depliant","Dépliant Smart-Energy Copper","Dépliant"],
+    ["Istruzione_IKSE.pdf","istruzioni-kse","Istruzioni KSE","Istruzioni"]
+  ],
+  "inox": [
+    ["Depliant_Inox_ITA.pdf","inox-depliant","Dépliant Inox","Dépliant"]
+  ],
+  "Accessori interni": [
+    ["Istruzione_IUG.pdf","istruzioni-modulardin","Istruzioni ModularDIN™","Istruzioni"],
+    ["Istruzione_IDCV.pdf","istruzioni-dcv","Istruzioni DCV","Istruzioni"],
+    ["Istruzione_ICPV.pdf","istruzioni-cpv","Istruzioni CPV","Istruzioni"],
+    ["ISTR_00012.pdf","istruzioni-spl-55","Istruzioni SPL/55","Istruzioni"],
+    ["ISTR_00093.pdf","istruzioni-interruttori-scatolati","Interruttori scatolati","Istruzioni"],
+    ["ISTR_00450.pdf","istruzioni-blocco-porta","Blocco porta","Istruzioni"],
+    ["ISTR_00039.pdf","istruzioni-piedini-m12","Piedini regolabili M12","Istruzioni"],
+    ["ISTR_00038.pdf","istruzioni-piedini-m16","Piedini regolabili M16","Istruzioni"],
+    ["ISTR_00285.pdf","istruzioni-piastra-giunzione","Piastra di giunzione","Istruzioni"]
+  ],
+  "Cablaggio": [
+    ["ISTR_00327.pdf","istruzioni-irrigidimenti-ir-pi","Irrigidimenti IR/PI","Istruzioni"],
+    ["ISTR_00313.pdf","istruzioni-supporti-mrb-mc","Supporti MRB/MC","Istruzioni"],
+    ["ISTR_00310.pdf","istruzioni-segregazioni-cassetti","Segregazioni cassetti","Istruzioni"],
+    ["Istruzione_IBCM8.pdf","istruzioni-bcm8","Istruzioni BCM8","Istruzioni"],
+    ["ISTR_00240.pdf","istruzioni-trecce-poli-posteriori","Trecce, allacciamenti poli posteriori","Istruzioni"],
+    ["ISTR_00122.pdf","istruzioni-cavallotto-trecce","Cavallotto per pettinatura trecce","Istruzioni"],
+    ["ISTR_00364.pdf","istruzioni-isolatori","Istruzioni isolatori","Istruzioni"],
+    ["ISTR_00048.pdf","istruzioni-micro-switch","Istruzioni micro switch","Istruzioni"],
+    ["ISTR_00089.pdf","istruzioni-giunzioni-verticali-orizzontali","Giunzioni profili verticali e orizzontali","Istruzioni"],
+    ["ISTR_00090.pdf","istruzioni-giunzioni-orizzontali","Giunzioni profili orizzontali","Istruzioni"]
+  ],
+  "Manuali": [
+    ["manuale_codoli_smontati_630_web.pdf","manuale-codoli-smontati-630","Codoli smontati fino a 630 A","Manuale"],
+    ["ISTR_00141.pdf","manuale-sollevamento-trasporto","Sollevamento e trasporto","Manuale"],
+    ["ISTR_00369.pdf","guida-al-ritocco","Guida al ritocco","Manuale"]
+  ]
+}

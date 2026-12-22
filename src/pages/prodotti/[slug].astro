@@ -1,0 +1,279 @@
+---
+import Base from '../../layouts/Base.astro';
+import Immagine from '../../components/Immagine.astro';
+import Porta from '../../components/PortaProdotto.astro';
+import Documenti from '../../components/Documenti.astro';
+import Video from '../../components/Video.astro';
+import Montaggio from '../../components/Montaggio.astro';
+import Invito from '../../components/Invito.astro';
+import { prodotti, perSlug, divisioni, larghezza } from '../../data/prodotti';
+import { prove } from '../../data/prove';
+import immagini from '../../data/images.json';
+
+export const getStaticPaths = () => prodotti.map((p) => ({ params: { slug: p.slug }, props: { p } }));
+const { p } = Astro.props;
+const w = larghezza(p.ampere);
+const div = divisioni.find((d) => d.id === p.divisione)!;
+const piena = p.slug === 'smart-energy';
+// Corpo del nome: riempie la riga secondo numero di lettere e larghezza del carattere.
+const forma = immagini[p.img as keyof typeof immagini];
+const largo = forma.w / forma.h > 0.98 && !piena ? 46 : 53;
+const em = p.nome.length * 0.0058 * w;
+const provePr = (p.prove ?? []).map((n) => prove.find((x) => x.n === n)!);
+const url = `https://www.lafer.com/prodotti/${p.slug}/`;
+const json = [
+  { '@context': 'https://schema.org', '@type': 'Product', name: `Lafer ${p.nome}`, description: p.descrizione, image: `https://www.lafer.com/og/${p.slug}.jpg`, url, category: div.nome, brand: { '@type': 'Brand', name: 'Lafer' }, manufacturer: { '@id': 'https://www.lafer.com/#organizzazione' }, additionalProperty: p.chiave.map(([name, value]) => ({ '@type': 'PropertyValue', name, value })) },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Prodotti', item: 'https://www.lafer.com/prodotti/' }, { '@type': 'ListItem', position: 2, name: p.nome, item: url }] },
+];
+const sezioni = [['panoramica', 'Panoramica'], ['configurazioni', 'Configurazioni'], ['specifiche', 'Specifiche'], ['documenti', 'Documenti']];
+const seo: Record<string, string> = { easy: 'Easy 630', laferack: 'Lafer@ck', 'smart-energy': 'Smart-Energy' };
+const descr = [2, 1, 0].map((n) => `${[p.sintesi.replace(/\.$/, ''), ...p.chiave.slice(0, n).map(([a, b]) => `${a}: ${b}`)].join('. ')}. Configurazioni, specifiche e documenti da scaricare.`).find((d) => d.length <= 165)!;
+const nomeSeo = seo[p.slug] ?? p.nome;
+---
+<Base titolo={`${nomeSeo} | ${p.ampere ? `Fino a ${p.ampere} A` : p.sintesi.replace(/\.$/, '')} | Lafer`} descrizione={descr} og={`/og/${p.slug}.jpg`} json={json}>
+  <nav class="sotto" aria-label={`Sezioni di ${p.nome}`} data-sotto>
+    <div class="wrap">
+      <a class="nome-s" href="#contenuto">{p.nome}</a>
+      <ul>{sezioni.map(([id, n]) => <li><a href={`#${id}`} data-ancora={id}>{n}</a></li>)}</ul>
+      <a class="btn" href={`/contatti/?prodotto=${p.slug}#modulo`}>Richiedi informazioni</a>
+    </div>
+  </nav>
+
+  <div data-scena="prodotto">
+    <section class:list={['apertura', { piena }]} data-apertura>
+      <div class="wrap">
+        <p class="percorso"><a href="/prodotti/">Prodotti</a><span aria-hidden="true">/</span><a href={`/prodotti/?uso=${p.usi[0]}`}>{div.nome}</a></p>
+        <h1 data-nome style={`--w:${w}%;--em:${em.toFixed(3)};--riga:${largo}vw`}>{p.nome}</h1>
+        <div class="sx">
+          <p class="lead">{p.sintesi}</p>
+          <dl>{p.chiave.map(([a, b]) => <div><dt>{a}</dt><dd>{b}</dd></div>)}</dl>
+        </div>
+      </div>
+      <div class="corpo" data-corpo><Immagine nome={p.img} alt={`${p.nome}, vista completa`} sizes="(max-width: 860px) 92vw, 48vw" prioritaria vt={`p-${p.slug}`} /></div>
+    </section>
+
+    <section id="panoramica" class="sez pano">
+      <div class="wrap griglia">
+        <h2 class="t-xl" data-titolo>{p.titolo}</h2>
+        <p class="lead" data-sale>{p.descrizione}</p>
+      </div>
+    </section>
+
+    <section class="dettagli" data-dettagli aria-label="Dettagli costruttivi">
+      <div class="wrap">
+        <div class="pila" data-pila>{p.dettagli.map((d, i) => <figure class:list={{ on: i === 0 }} data-foto-d><Immagine nome={d.img} alt="" sizes="(max-width: 860px) 84vw, 50vw" /></figure>)}</div>
+        <ol>{p.dettagli.map((d) => (
+          <li data-testo-d>
+            <figure class="solo-m"><Immagine nome={d.img} alt={d.titolo} sizes="84vw" max={1000} /></figure>
+            <h3 class="t-l">{d.titolo}</h3><p class="lead muted">{d.testo}</p>
+          </li>
+        ))}</ol>
+      </div>
+    </section>
+
+    {p.slug === 'automation' && <Montaggio titolo="Pezzo, dopo pezzo." link={false} />}
+
+    <section class="su-nero sez app" data-scura>
+      <div class="wrap">
+        <h2 class="t-l" data-titolo>Dove si usa</h2>
+        <ul data-entra>{p.applicazioni.map((a) => <li><h3 class="t-m">{a.titolo}</h3><p class="muted">{a.testo}</p></li>)}</ul>
+      </div>
+    </section>
+
+    <section id="configurazioni" class="su-lamiera sez conf">
+      <div class="wrap testa-c">
+        <h2 class="t-xl" data-titolo>{p.configurazioni.titolo}</h2>
+        <div class="frecce" data-frecce hidden>
+          <button type="button" data-dir="-1" aria-label="Configurazioni precedenti"><svg width="12" height="20" viewBox="0 0 12 20" aria-hidden="true"><path d="M10 2l-8 8 8 8" fill="none" stroke="currentColor" stroke-width="2.2" /></svg></button>
+          <button type="button" data-dir="1" aria-label="Configurazioni successive"><svg width="12" height="20" viewBox="0 0 12 20" aria-hidden="true"><path d="M2 2l8 8-8 8" fill="none" stroke="currentColor" stroke-width="2.2" /></svg></button>
+        </div>
+        {p.configurazioni.intro && <p class="lead">{p.configurazioni.intro}</p>}
+      </div>
+      <ul class:list={["nastro", { pochi: p.configurazioni.voci.filter((v) => v.img).length < 3 }]} data-nastro tabindex="0" aria-label="Configurazioni disponibili">
+        {p.configurazioni.voci.filter((v) => v.img).map((v) => (
+          <li><div class:list={['q', 'tacca', { foto: piena || (p.slug === 'pw-tech' || p.slug === 'pw-green' || (p.slug === 'mc-cub' && v.img !== 'mc-cub-t4') || ['me-cub-t1', 'me-cub-t3'].includes(v.img!)) }]}><Immagine nome={v.img!} alt="" sizes="(max-width: 700px) 78vw, 26rem" max={1200} /></div>
+            <h3 class="t-s">{v.sigla && <b>{v.sigla}</b>} {v.nome}</h3><p class="muted">{v.testo}</p></li>
+        ))}
+      </ul>
+      {p.configurazioni.voci.some((v) => !v.img) && <p class="wrap extra">{p.configurazioni.voci.filter((v) => !v.img).map((v) => <span><b>{v.nome}.</b> {v.testo}</span>)}</p>}
+    </section>
+
+    {p.novita && (
+      <section class="su-nero sez nov" data-scura>
+        <div class="wrap griglia">
+          <h2 class="t-xl" data-titolo>{p.novita.titolo}</h2>
+          <p class="lead muted" data-sale>{p.novita.testo}</p>
+          <dl data-entra>{p.novita.dati.map(([a, b]) => <div><dt class="muted">{a}</dt><dd>{b}</dd></div>)}</dl>
+          <a class="btn" href={`/documenti/${p.novita.doc}.pdf`} download data-sale>Scarica il dépliant</a>
+        </div>
+      </section>
+    )}
+
+    <section id="specifiche" class="sez spec">
+      <div class="wrap griglia">
+        <div class="tit"><h2 class="t-xl" data-titolo>Specifiche tecniche</h2></div>
+        <div class="tab">
+          {p.specifiche.map((g) => (
+            <table><caption class="t-s">{g.gruppo}</caption><tbody>{g.righe.map(([a, b]) => <tr><th scope="row">{a}</th><td>{b}</td></tr>)}</tbody></table>
+          ))}
+        </div>
+        {p.dimensioni && (
+          <div class="dim">
+            <h3 class="t-s" id="dim-t">Dimensioni disponibili</h3>
+            <div class="scorri" tabindex="0" role="region" aria-labelledby="dim-t">
+              <table><thead><tr>{p.dimensioni.colonne.map((c) => <th scope="col">{c}</th>)}</tr></thead>
+                <tbody>{p.dimensioni.righe.map((r) => <tr>{r.map((c, i) => i ? <td class="num">{c}</td> : <th scope="row">{c}</th>)}</tr>)}</tbody></table>
+            </div>
+            {p.dimensioni.nota && <p class="small muted">{p.dimensioni.nota}</p>}
+          </div>
+        )}
+        {!piena && <p class="small muted nota">Gli armadi Lafer sono progettati per ambienti interni. Per il posizionamento all'esterno va richiesto il tetto parapioggia.</p>}
+      </div>
+    </section>
+
+    <section class="su-lamiera sez liste">
+      <div class="wrap">
+        <div><h2 class="t-l">Vantaggi</h2><ul data-entra>{p.vantaggi.map((v) => <li>{v}</li>)}</ul></div>
+        <div><h2 class="t-l">Su misura</h2><ul data-entra>{p.personalizzazioni.map((v) => <li>{v}</li>)}</ul></div>
+      </div>
+      {provePr.length > 0 && (
+        <div class="wrap prove-p"><h2 class="t-s">Prove certificate</h2><ul>{provePr.map((x) => <li><b>{x.valore}</b><span>{x.oggetto}</span><small class="muted">Prova n. {x.n}</small></li>)}</ul><a class="link" href="/certificazioni/#prove">Tutte le prove</a></div>
+      )}
+    </section>
+
+    {p.video && (
+      <section class="sez vid">
+        <div class="wrap"><h2 class="t-l" data-titolo>{p.slug === 'pw-tech' || p.slug === 'smart-energy' ? 'In video' : 'Impara a montarlo'}</h2></div>
+        <ul class="nastro" tabindex="0" aria-label="Video">{p.video.map((v) => <li><Video v={v} /></li>)}</ul>
+      </section>
+    )}
+
+    <section id="documenti" class="sez doc">
+      <div class="wrap griglia"><h2 class="t-xl" data-titolo>Documenti</h2><div><Documenti gruppo={p.slug} /><a class="link" href="/documentazione/">Tutta la documentazione</a></div></div>
+    </section>
+
+    {p.affianca && (
+      <section class="sez rel">
+        <div class="wrap"><h2 class="t-l" data-titolo>{['quick', 'slim', 'easy', 'compact'].includes(p.slug) ? 'Stessi accessori, altre taglie' : 'Si affianca a'}</h2>
+          <ul data-scena="porte">{p.affianca.slice(0, 3).map((s) => <li><Porta p={perSlug[s]} /></li>)}</ul></div>
+      </section>
+    )}
+  </div>
+  <Invito titolo={`Un quadro ${p.nome} per te.`} testo="Indica corrente, dimensioni e grado di protezione: ti rispondiamo con la configurazione adatta." href={`/contatti/?prodotto=${p.slug}#modulo`} />
+</Base>
+
+<style>
+  /* Barra locale */
+  .sotto { position: sticky; top: var(--nav); z-index: 80; background: rgb(241 243 242 / .88); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); border-bottom: 1px solid var(--linea); transition: top .4s var(--ease-io); }
+  :global(html.giu) .sotto { top: 0; }
+  .sotto .wrap { display: flex; align-items: center; gap: 1.5rem; min-height: 3.25rem; }
+  .nome-s { font-size: 1.25rem; font-weight: 580; letter-spacing: -.02em; text-decoration: none; margin-right: auto; white-space: nowrap; }
+  .sotto ul { display: flex; }
+  .sotto li a { display: block; padding: .8rem .85rem; font-size: var(--t-small); text-decoration: none; color: var(--grafite); transition: color .25s; white-space: nowrap; }
+  .sotto li a:hover, .sotto li a[aria-current] { color: var(--ink); }
+  .sotto li a[aria-current] { box-shadow: inset 0 -3px 0 var(--giallo); }
+  .sotto .btn { min-height: 2.25rem; padding: .35rem .9rem; font-size: var(--t-small); }
+
+  /* Apertura */
+  .apertura { position: relative; background: linear-gradient(var(--lamiera), #fff); min-height: calc(100svh - 6.75rem); overflow: hidden; display: grid; }
+  .apertura .wrap { position: relative; display: flex; flex-direction: column; padding-block: 1.25rem clamp(2rem, 5svh, 3.5rem); }
+  .percorso { font-size: var(--t-small); display: flex; align-items: center; gap: .6rem; color: var(--grafite); position: relative; z-index: 3; }
+  .percorso a { text-decoration: none; padding-block: .4rem; } .percorso a:hover { color: var(--ink); text-decoration: underline; }
+  h1 { font-size: min(calc(var(--largo, var(--riga)) / var(--em)), 34svh, 19rem); font-stretch: var(--w); line-height: .92; letter-spacing: -.045em; margin: .5rem 0 0 -.05em; white-space: nowrap; font-weight: 600; }
+  .sx { margin-top: auto; width: min(29rem, 44vw); padding-top: 2rem; }
+  dl { display: grid; grid-template-columns: auto auto; justify-content: start; gap: 1.25rem clamp(2rem, 4vw, 4rem); margin-top: clamp(1.25rem, 3svh, 2rem); }
+  dt { font-size: var(--t-small); color: var(--grafite); line-height: 1.3; }
+  dd { margin: .1rem 0 0; font-size: clamp(1.375rem, 1.9vw, 1.875rem); font-weight: 560; letter-spacing: -.02em; line-height: 1.15; }
+  .corpo { position: absolute; z-index: 2; right: max(var(--pad), calc((100vw - var(--max)) / 2 + var(--pad))); bottom: 1.25rem; height: min(78svh, 86%); width: 46vw; max-width: 52rem; display: flex; justify-content: flex-end; }
+  .corpo :global(picture) { height: 100%; display: flex; align-items: flex-end; justify-content: flex-end; }
+  .corpo :global(img) { width: auto; max-width: 100%; max-height: 100%; object-fit: contain; object-position: 100% 100%; }
+  .piena .corpo { right: 0; bottom: 0; height: 74%; width: 48vw; max-width: none; }
+  .piena .corpo :global(picture), .piena .corpo :global(img) { width: 100%; height: 100%; max-height: none; object-fit: cover; }
+  :global(.mosso) h1 { animation: nome 1.5s var(--ease) both; }
+  :global(.mosso) .sx > * { animation: su .9s .35s var(--ease) both; } :global(.mosso) .sx dl { animation-delay: .5s; }
+  @keyframes nome { from { font-stretch: 50%; opacity: 0; } 30% { opacity: 1; } }
+  @keyframes su { from { opacity: 0; transform: translateY(1.5rem); } }
+
+  .pano h2 { grid-column: 1 / 9; } .pano .lead { grid-column: 7 / 13; margin-top: clamp(2rem, 5vw, 5rem); }
+
+  /* Dettagli: fotografia fissa, testi che scorrono */
+  .dettagli .wrap { display: grid; grid-template-columns: 7fr 5fr; gap: clamp(2rem, 6vw, 7rem); }
+  .pila { position: sticky; top: calc(var(--nav) + 1.5rem); height: calc(100svh - var(--nav) - 3rem); max-height: 52rem; background: #101211; overflow: hidden; margin-left: calc(var(--pad) * -1); }
+  .pila figure { position: absolute; inset: 0; clip-path: inset(100% 0 0 0); transition: clip-path .9s var(--ease-io); }
+  .pila figure :global(picture), .pila figure :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .pila figure :global(img) { transform: scale(1.14); transition: transform 1.3s var(--ease); }
+  .pila figure.on, .pila figure.prima { clip-path: inset(0); } .pila figure.on :global(img) { transform: none; }
+  .dettagli li { min-height: 78svh; display: flex; flex-direction: column; justify-content: center; }
+  .dettagli li p { margin-top: 1rem; max-width: 26rem; }
+  .solo-m { display: none; }
+
+  .app h2 { margin-bottom: clamp(2rem, 4vw, 4rem); }
+  .app { margin-top: var(--sez); }
+  .app ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem var(--gap); }
+  .app li { border-top: 3px solid var(--giallo); padding-top: 1.25rem; } .app p { margin-top: .6rem; max-width: 22rem; }
+
+  .testa-c { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 1rem 2rem; }
+  .testa-c h2 { flex: 1 1 60%; }
+  .testa-c .lead { flex-basis: 100%; }
+  .frecce { display: flex; gap: .5rem; } .frecce[hidden] { display: none; }
+  .frecce button { width: 3.25rem; height: 3.25rem; border-radius: var(--r); background: var(--ink); color: #fff; display: grid; place-items: center; transition: opacity .3s; } .frecce button:disabled { opacity: .25; cursor: default; }
+  .nastro { display: flex; gap: var(--gap); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin-top: clamp(2rem, 4vw, 3.5rem); padding-inline: max(var(--pad), calc((100vw - var(--max)) / 2 + var(--pad))); scroll-padding-inline: max(var(--pad), calc((100vw - var(--max)) / 2 + var(--pad))); overscroll-behavior-x: contain; }
+  .nastro::-webkit-scrollbar { display: none; }
+  .nastro > li { flex: none; width: clamp(16rem, 27vw, 26rem); scroll-snap-align: start; }
+  .nastro.pochi > li { width: calc((min(100vw, var(--max)) - 2 * var(--pad) - var(--gap)) / 2); }
+  .pochi .q { aspect-ratio: 4 / 3 !important; }
+  .conf .q { position: relative; aspect-ratio: 5 / 6; background: linear-gradient(115deg, #fff, #dfe4e1); display: flex; align-items: flex-end; justify-content: center; overflow: hidden; }
+  .conf .q :global(picture) { height: 86%; display: flex; align-items: flex-end; justify-content: center; }
+  .conf .q :global(img) { width: auto; max-width: 84%; max-height: 100%; object-fit: contain; object-position: 50% 100%; transition: transform .9s var(--ease); transform-origin: 50% 100%; }
+  .conf .q.foto :global(picture), .conf .q.foto :global(img) { width: 100%; height: 100%; max-width: none; object-fit: cover; }
+  @media (hover: hover) { .conf li:hover .q :global(img) { transform: scale(1.04); } }
+  .conf h3 { margin: 1.1rem 0 .3rem; font-weight: 520; } .conf h3 b { font-weight: 650; margin-right: .25em; }
+  .extra { margin-top: 2.5rem; }
+
+  .nov h2 { grid-column: 1 / 10; } .nov .lead { grid-column: 1 / 7; margin-top: 1.75rem; }
+  .nov dl { grid-column: 1 / -1; grid-template-columns: repeat(4, auto); justify-content: space-between; margin-top: clamp(2.5rem, 5vw, 5rem); padding-top: 1.5rem; border-top: 1px solid var(--rule); }
+  .nov dt { color: var(--muted); } .nov dd { font-size: clamp(1.75rem, 3.4vw, 3.25rem); } .nov .btn { grid-column: 1 / 7; justify-self: start; margin-top: 2.5rem; }
+
+  .spec .tit { grid-column: 1 / 6; } .spec .tab { grid-column: 6 / 13; display: grid; gap: clamp(2.5rem, 4vw, 3.75rem); }
+  table { width: 100%; border-collapse: collapse; }
+  caption { text-align: left; font-weight: 580; padding-bottom: .75rem; }
+  th, td { text-align: left; vertical-align: top; padding: .8rem 0; border-top: 1px solid var(--linea); line-height: 1.4; }
+  .tab th { width: 46%; padding-right: 1.5rem; font-weight: 400; color: var(--grafite); } .tab td { font-weight: 500; }
+  .dim { grid-column: 1 / -1; margin-top: clamp(3rem, 6vw, 5rem); } .dim h3 { font-weight: 580; margin-bottom: .75rem; }
+  .scorri { overflow-x: auto; } .dim table { min-width: 46rem; }
+  .dim thead th { font-size: var(--t-small); color: var(--grafite); font-weight: 400; border-top: 0; } .dim th[scope='row'] { font-weight: 580; width: 20%; }
+  .dim th, .dim td { padding-right: 2rem; } .dim .small { margin-top: 1rem; }
+  .nota { grid-column: 1 / -1; margin-top: 1.5rem; }
+
+  .liste .wrap:first-child { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem clamp(2rem, 7vw, 8rem); }
+  .liste h2 { margin-bottom: 1.5rem; }
+  .liste .wrap:first-child li { position: relative; padding: .8rem 0 .8rem 1.75rem; border-top: 1px solid var(--linea); }
+  .liste .wrap:first-child li::before { content: ''; position: absolute; left: 0; top: 1.35rem; width: .875rem; height: .5rem; border-radius: 0 1rem 1rem 0; background: #17191a; }
+  .prove-p { margin-top: clamp(3.5rem, 7vw, 6rem); } .prove-p h2 { font-weight: 580; }
+  .prove-p ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 2rem var(--gap); margin-bottom: 1.5rem; }
+  .prove-p li { display: grid; gap: .3rem; align-content: start; } .prove-p b { font-size: clamp(1.5rem, 2.2vw, 2.125rem); font-weight: 580; letter-spacing: -.025em; line-height: 1.1; } .prove-p small { font-size: .875rem; }
+
+  .vid { overflow: hidden; padding-bottom: 0; } .vid .nastro > li { width: clamp(17rem, 26vw, 24rem); }
+  .doc h2 { grid-column: 1 / 6; } .doc .griglia > div { grid-column: 6 / 13; } .doc .link { margin-top: 1.5rem; }
+  .rel { border-top: 1px solid var(--linea); } .rel ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3rem var(--gap); margin-top: clamp(2rem, 4vw, 3.5rem); }
+
+  @media (max-width: 860px) {
+    .sotto .wrap { gap: .75rem; padding-right: 0; } .sotto .btn { display: none; } .sotto ul { overflow-x: auto; scrollbar-width: none; padding-right: var(--pad); } .nome-s { margin-right: 0; }
+    .sotto li a { padding-inline: .6rem; }
+    .apertura { min-height: 0; } .apertura .wrap { padding-bottom: 1rem; }
+    .apertura { --largo: 88vw; } h1 { font-size: min(calc(var(--largo) / var(--em)), 9.5rem); }
+    .sx { width: 100%; padding-top: .75rem; }
+    .corpo, .piena .corpo { position: relative; right: auto; bottom: auto; width: auto; margin-inline: var(--pad); height: 58svh; justify-content: center; }
+    .corpo :global(picture) { justify-content: center; } .piena .corpo { margin-inline: 0; }
+    .pano h2, .pano .lead { grid-column: 1 / -1; } .pano .lead { margin-top: 1.5rem; }
+    .dettagli .wrap { display: block; padding-inline: 0; } .pila { display: none; } .solo-m { display: block; margin-bottom: 1.25rem; } .solo-m :global(img) { width: 100%; aspect-ratio: 1; object-fit: cover; }
+    .dettagli ol { display: flex; gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; padding-inline: var(--pad); scroll-padding-inline: var(--pad); scrollbar-width: none; }
+    .dettagli li { flex: none; width: 82vw; min-height: 0; scroll-snap-align: start; justify-content: flex-start; } .dettagli li p { margin-top: .5rem; font-size: 1.0625rem; } .dettagli li h3 { font-size: 1.625rem; }
+    .app ul, .rel ul { grid-template-columns: 1fr; } .rel li + li + li { display: none; }
+    .nastro > li, .nastro.pochi > li { width: 78vw; } .vid .nastro > li { width: 78vw; }
+    .frecce { display: none; }
+    .nov h2, .nov .lead, .nov .btn { grid-column: 1 / -1; } .nov dl { grid-template-columns: 1fr 1fr; }
+    .spec .tit, .spec .tab, .doc h2, .doc .griglia > div { grid-column: 1 / -1; } .spec .tab, .doc .griglia > div { margin-top: 2rem; }
+    .liste .wrap:first-child { grid-template-columns: 1fr; }
+  }
+</style>

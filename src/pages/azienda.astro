@@ -1,0 +1,148 @@
+---
+import Base from '../layouts/Base.astro';
+import Immagine from '../components/Immagine.astro';
+import Documenti from '../components/Documenti.astro';
+import Invito from '../components/Invito.astro';
+import { azienda, storia, settori } from '../data/azienda';
+const luoghi = [
+  { img: 'fronte-interruttore', t: 'In una nave da crociera.' },
+  { img: 'rame-incroci', t: "All'interno di un grattacielo di una grande città." },
+  { img: 'me-cub-d1', t: "Nell'ospedale più vicino." },
+  { img: 'pw-green-d1', t: 'E magari in un complesso industriale, a pochi passi da te.' },
+];
+const persone = [3, 5, 11, 7, 5], fatturato = [20, 10, 20, 30, 10];
+---
+<Base titolo="Azienda | Lafer Group, dal 1979 a Meledo di Sarego" descrizione="La storia, le persone e lo stabilimento di Lafer Group: dal primo sito di Brendola nel 1979 alla società per azioni di oggi, con 26.000 m² di produzione.">
+  <section class="testa">
+    <div class="wrap">
+      <h1 class="t-xxl" data-titolo>Idee semplici per grandi progetti.</h1>
+      <p class="lead" data-sale="0.2">Lafer Group è specializzata in armadi elettrici per la distribuzione di energia, per l'automazione industriale e in sistemi rack. In Italia come all'estero.</p>
+    </div>
+  </section>
+  <figure class="foto larga" data-espandi><Immagine nome="reparto-2" alt="Il reparto di montaggio Lafer, con decine di armadi in lavorazione" sizes="100vw" prioritaria /></figure>
+
+  <section class="sez filo">
+    <div class="wrap griglia">
+      <h2 class="t-l" data-parole>Lafer è in grado di garantire tempi di consegna rapidi e certi. Ma, soprattutto, realizza prodotti di qualità: sistemi evoluti, su misura, che soddisfano le esigenze di installatore, cliente e utente finale.</h2>
+      <dl data-entra>
+        <div><dt class="t-m">Flessibilità</dt><dd>È il punto di partenza di ogni progetto. Il sistema di produzione è costruito per questo.</dd></div>
+        <div><dt class="t-m">Affidabilità</dt><dd>I primi armadi, costruiti oltre quarant'anni fa, sono ancora perfettamente operativi.</dd></div>
+        <div><dt class="t-m">Su misura</dt><dd>Ogni commessa è gestita per intero in azienda, dal progetto alla spedizione.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="su-nero luoghi" data-scura data-scena="luoghi" aria-labelledby="luo-t">
+    <div class="palco">
+      {luoghi.map((l, i) => <figure class:list={{ on: i === 0 }} data-luogo><Immagine nome={l.img} alt="" sizes="100vw" /></figure>)}
+      <div class="wrap">
+        <h2 id="luo-t" class="t-m">La nostra tecnologia è sempre intorno a te.</h2>
+        <ol>{luoghi.map((l, i) => <li class:list={['t-xl', { on: i === 0 }]} data-frase>{l.t}</li>)}</ol>
+      </div>
+    </div>
+  </section>
+
+  <section id="storia" class="su-lamiera storia" data-scena="storia" aria-labelledby="sto-t">
+    <div class="wrap">
+      <div class="fisso">
+        <h2 id="sto-t" class="t-s">La nostra storia</h2>
+        <p class="anno" data-anno aria-hidden="true">1979</p>
+        <div class="tempo" aria-hidden="true"><span data-tempo></span></div>
+      </div>
+      <ol>{storia.map((s) => <li data-tappa={s.anno}><p class="a num">{s.anno}</p><h3 class="t-l">{s.titolo}</h3><p class="lead">{s.testo}</p></li>)}</ol>
+    </div>
+  </section>
+
+  <section id="persone" class="sez persone">
+    <div class="wrap griglia">
+      <h2 class="t-xl" data-titolo>Gli strumenti giusti. E le persone giuste.</h2>
+      <figure class="foto a" data-par="6"><Immagine nome="ufficio-tecnico" alt="Ufficio Lafer: due persone al lavoro su un progetto" sizes="(max-width: 760px) 100vw, 58vw" /></figure>
+      <figure class="foto b" data-par="6"><Immagine nome="operatore" alt="Operatore Lafer con occhiali e grembiule da lavoro" sizes="(max-width: 760px) 70vw, 33vw" /></figure>
+      <p class="lead" data-sale>Per realizzare la nostra tecnologia ci vogliono gli strumenti giusti. Per metterla in pratica, le persone giuste. Oltre 120 operatori specializzati seguono ogni armadio, e le idee migliori sono quelle condivise.</p>
+    </div>
+    <div class="wrap crescita">
+      <div><h3 class="t-s">Aumento dei dipendenti, ultimi cinque anni</h3><ol data-entra>{persone.map((n) => <li>+{n}%</li>)}</ol></div>
+      <div><h3 class="t-s">Andamento del fatturato, ultimi cinque anni</h3><ol data-entra>{fatturato.map((n) => <li>+{n}%</li>)}</ol></div>
+      <p class="small muted">Fonte: Company Profile Lafer Group, edizione 2025. Variazione annua.</p>
+    </div>
+  </section>
+
+  <section class="su-nero sole" data-scura>
+    <figure class="foto" data-espandi><Immagine nome="fotovoltaico" alt="Pannelli fotovoltaici su una copertura" sizes="100vw" /></figure>
+    <div class="wrap griglia">
+      <h2 class="t-xl" data-titolo>L'energia la distribuiamo.<br />E la produciamo.</h2>
+      <p class="lead muted" data-sale>375.000&nbsp;kW prodotti ogni anno per raggiungere l'autosufficienza energetica. Nei componenti plastici degli armadi usiamo materiali senza alogeni e senza CFC.</p>
+    </div>
+  </section>
+
+  <section id="mondo" class="sez mondo">
+    <div class="wrap griglia">
+      <h2 class="t-xl" data-titolo>In tutto il mondo.</h2>
+      <p class="lead" data-sale>Nei mercati con una fornitura costante lavoriamo insieme ad aziende locali. In Spagna, Portogallo e Bolivia il riferimento è {azienda.iberica.nome}</p>
+      <figure class="foto" data-par="6"><Immagine nome="fiera" alt="Lo stand Lafer Group in fiera" sizes="(max-width: 760px) 100vw, 55vw" /></figure>
+      <address data-sale>
+        <strong>{azienda.iberica.nome}</strong><br />{azienda.iberica.righe.map((r) => <>{r}<br /></>)}
+        <a href={azienda.iberica.telefono.href}>{azienda.iberica.telefono.testo}</a><br /><a href={`mailto:${azienda.iberica.email}`}>{azienda.iberica.email}</a>
+      </address>
+    </div>
+    <div class="wrap settori"><h3 class="t-s">Settori serviti</h3><ul>{settori.map((s) => <li>{s}</li>)}</ul></div>
+  </section>
+
+  <section class="su-lamiera sez docs-a">
+    <div class="wrap griglia"><h2 class="t-l" data-titolo>Lafer, in un documento</h2><div><Documenti gruppo="Lafer Group" /></div></div>
+  </section>
+  <Invito titolo="Vieni a vedere come nasce un armadio." testo="La visita attraversa la produzione e si chiude nello showroom, con un mini-corso su Fast-One. Solo su prenotazione, secondo disponibilità." href="/contatti/?motivo=visita#modulo" azione="Prenota una visita" secondaria={{ href: '/innovazione/', testo: 'Scopri la produzione' }} />
+</Base>
+<style>
+  .testa { padding: clamp(3.5rem, 8vw, 8rem) 0 clamp(2.5rem, 5vw, 5rem); }
+  .testa .wrap { display: grid; grid-template-columns: 1fr auto; gap: 2rem 4rem; align-items: end; }
+  h1 { max-width: 7.6em; } .testa .lead { max-width: 24rem; }
+  .larga { height: 92svh; } .larga :global(picture), .sole .foto :global(picture) { display: block; height: 100%; }
+  .filo h2 { grid-column: 1 / 11; font-weight: 520; line-height: 1.08; }
+  .filo dl { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem var(--gap); margin-top: clamp(3.5rem, 8vw, 8rem); }
+  .filo dl div { border-top: 3px solid var(--giallo); padding-top: 1.25rem; } dd { margin: .6rem 0 0; color: var(--grafite); max-width: 23rem; }
+
+  .palco { position: relative; padding-block: var(--sez); }
+  .luoghi figure { display: none; } .luoghi ol { display: grid; gap: 1.5rem; margin-top: 2rem; } .luoghi li { max-width: 12em; }
+  :global(.mosso) .luoghi { height: 420svh; }
+  :global(.mosso) .palco { position: sticky; top: 0; height: 100svh; padding: 0; overflow: hidden; }
+  :global(.mosso) .luoghi figure { display: block; position: absolute; inset: 0; opacity: 0; transition: opacity 1s var(--ease-io); }
+  :global(.mosso) .luoghi figure.on { opacity: 1; }
+  .luoghi figure :global(picture), .luoghi figure :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .luoghi figure::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, rgb(0 0 0 / .88), rgb(0 0 0 / .45) 55%, rgb(0 0 0 / .6)); }
+  :global(.mosso) .palco .wrap { position: relative; z-index: 2; height: 100%; display: flex; flex-direction: column; justify-content: space-between; padding-block: calc(var(--nav) + 6svh) 9svh; }
+  :global(.mosso) .luoghi ol { display: grid; margin: 0; } :global(.mosso) .luoghi li { grid-area: 1 / 1; align-self: end; opacity: 0; transform: translateY(2.5rem); transition: opacity .35s, transform .35s; }
+  :global(.mosso) .luoghi li:global(.on) { opacity: 1; transform: none; transition: opacity .8s .25s, transform 1s .25s var(--ease); }
+
+  .storia > .wrap { display: grid; grid-template-columns: 7fr 5fr; gap: clamp(2rem, 6vw, 6rem); }
+  .fisso { position: sticky; top: 0; height: 100svh; display: flex; flex-direction: column; justify-content: center; }
+  .fisso h2 { position: absolute; top: calc(var(--nav) + 6svh); font-weight: 560; }
+  .anno { font-size: min(20vw, 19rem); font-weight: 600; line-height: .8; letter-spacing: -.05em; font-stretch: 62%; white-space: nowrap; margin-left: -.04em; }
+  .tempo { height: 3px; background: #ccd1ce; margin-top: 2.5rem; max-width: 34rem; } .tempo span { display: block; height: 100%; background: var(--ink); transform: scaleX(0); transform-origin: 0 50%; }
+  .storia ol { padding-block: 32svh 38svh; } .storia li { min-height: 62svh; display: flex; flex-direction: column; justify-content: center; }
+  .storia li .a { display: none; } .storia li .lead { margin-top: 1rem; max-width: 27rem; color: var(--grafite); }
+  :global(html:not(.mosso)) .fisso { position: static; height: auto; padding-top: var(--sez); } :global(html:not(.mosso)) .fisso h2 { position: static; } :global(html:not(.mosso)) .anno, :global(html:not(.mosso)) .tempo { display: none; }
+  :global(html:not(.mosso)) .storia ol { padding-block: var(--sez); } :global(html:not(.mosso)) .storia li { min-height: 0; margin-bottom: 3rem; } :global(html:not(.mosso)) .storia li .a { display: block; }
+
+  .persone h2 { grid-column: 1 / 9; margin-bottom: clamp(2rem, 5vw, 5rem); }
+  .persone .a { grid-column: 1 / 8; aspect-ratio: 3 / 2; margin-left: calc(var(--pad) * -1); } .persone .b { grid-column: 9 / 13; grid-row: 2 / 4; aspect-ratio: 4 / 5; margin-top: clamp(2rem, 8vw, 9rem); }
+  .persone .lead { grid-column: 2 / 8; margin-top: clamp(1.5rem, 3vw, 3rem); } .persone .foto :global(picture), .mondo .foto :global(picture) { height: 100%; }
+  .crescita { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem clamp(2rem, 6vw, 6rem); margin-top: clamp(4rem, 9vw, 9rem); }
+  .crescita h3 { font-weight: 560; padding-bottom: 1rem; border-bottom: 1px solid var(--linea); } .crescita ol { display: flex; justify-content: space-between; margin-top: 1rem; }
+  .crescita li { font-size: clamp(1.375rem, 2.7vw, 2.75rem); font-weight: 560; letter-spacing: -.03em; line-height: 1.1; } .crescita .small { grid-column: 1 / -1; }
+
+  .sole { padding-bottom: var(--sez); } .sole .foto { height: 78svh; } .sole .griglia { padding-top: clamp(3rem, 7vw, 7rem); align-items: end; row-gap: 1.75rem; }
+  .sole h2 { grid-column: 1 / 9; } .sole .lead { grid-column: 9 / 13; }
+  .persone .b :global(img) { object-position: 16% 50%; }
+  .mondo h2 { grid-column: 1 / 8; } .mondo .lead { grid-column: 8 / 13; align-self: end; } .mondo .foto { grid-column: 1 / 9; aspect-ratio: 16 / 10; margin: clamp(2rem, 5vw, 4.5rem) 0 0 calc(var(--pad) * -1); } .mondo address { grid-column: 9 / 13; align-self: end; font-style: normal; line-height: 1.75; }
+  .settori { margin-top: clamp(4rem, 8vw, 7rem); } .settori h3 { font-weight: 560; margin-bottom: 1rem; } .settori ul { display: grid; grid-template-columns: repeat(5, auto); justify-content: space-between; gap: .4rem 2rem; } .settori li { padding: .5rem 0; font-size: var(--t-lead); }
+  .docs-a h2 { grid-column: 1 / 6; } .docs-a .griglia > div { grid-column: 6 / 13; }
+  @media (max-width: 1000px) { .testa .wrap { grid-template-columns: 1fr; } .settori ul { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 760px) {
+    .larga { height: 68svh; } .filo h2, .persone h2, .sole h2, .sole .lead, .mondo h2, .mondo .lead, .mondo address, .docs-a h2, .docs-a .griglia > div { grid-column: 1 / -1; } .filo dl, .crescita { grid-template-columns: 1fr; }
+    .storia > .wrap { display: block; } .fisso { height: auto; top: var(--nav); z-index: 2; background: var(--lamiera); padding-block: 1.25rem 1rem; margin-inline: calc(var(--pad) * -1); padding-inline: var(--pad); } .fisso h2 { position: static; margin-bottom: .9rem; font-size: 1rem; } .anno { font-size: 27vw; } .tempo { margin-top: 1rem; }
+    .storia ol { padding-block: 6svh 22svh; } .storia li { min-height: 46svh; }
+    .persone .a { grid-column: 1 / -1; margin-right: calc(var(--pad) * -1); } .persone .b { grid-column: 4 / 13; grid-row: auto; margin-top: 1rem; } .persone .lead { grid-column: 1 / -1; }
+    .mondo .foto { grid-column: 1 / -1; margin-right: calc(var(--pad) * -1); } .mondo address { margin-top: 1.5rem; } .docs-a .griglia > div { margin-top: 1.5rem; }
+  }
+</style>

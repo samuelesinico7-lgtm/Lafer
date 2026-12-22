@@ -1,0 +1,44 @@
+---
+import Base from '../layouts/Base.astro';
+import Modulo from '../components/Modulo.astro';
+import Immagine from '../components/Immagine.astro';
+import { azienda, mappe } from '../data/azienda';
+---
+<Base titolo="Contatti | Lafer Group, Meledo di Sarego (Vicenza)" descrizione="Telefono +39 0444 490562, e-mail lafer@lafer.com. Uffici in Via A. Santurro 3 e magazzino in Via dell'Agricoltura 2, Meledo di Sarego. Richiedi informazioni o prenota una visita.">
+  <section class="testa su-lamiera"><div class="wrap">
+    <h1 class="t-xxl" data-titolo>Parliamone.</h1>
+    <ul data-sale="0.15"><li><a href={azienda.telefono.href}>{azienda.telefono.testo}</a></li><li><a href={`mailto:${azienda.email}`}>{azienda.email}</a></li></ul>
+  </div></section>
+  <section id="modulo" class="sez corpo"><div class="wrap griglia">
+    <div class="m"><Modulo /></div>
+    <aside>
+      <h2 class="t-s">{azienda.nome}</h2>
+      <address><b>Uffici</b><br />{azienda.uffici.via}<br />{azienda.uffici.cap} {azienda.uffici.citta} ({azienda.uffici.provincia})</address>
+      <address><b>Magazzino</b><br />{azienda.magazzino.via}<br />{azienda.magazzino.cap} {azienda.magazzino.citta} ({azienda.magazzino.provincia})</address>
+      <dl><div><dt>PEC</dt><dd><a href={`mailto:${azienda.pec}`}>{azienda.pec}</a></dd></div><div><dt>Partita IVA e C.F.</dt><dd class="num">{azienda.piva}</dd></div><div><dt>Codice univoco</dt><dd>{azienda.sdi}</dd></div></dl>
+      <h2 class="t-s">Spagna, Portogallo e Bolivia</h2>
+      <address>{azienda.iberica.nome}<br />{azienda.iberica.righe.map((r) => <>{r}<br /></>)}<a href={azienda.iberica.telefono.href}>{azienda.iberica.telefono.testo}</a><br /><a href={`mailto:${azienda.iberica.email}`}>{azienda.iberica.email}</a></address>
+    </aside>
+  </div></section>
+  <section id="mappa" class="mappa su-nero" data-scura aria-labelledby="map-t">
+    <div class="quadro" data-mappa={mappe.embed}><Immagine nome="sede" alt="La sede di Lafer Group vista dall'esterno" sizes="100vw" /><div class="sopra wrap">
+      <h2 id="map-t" class="t-xl" data-titolo>Ci trovi a Meledo di Sarego.</h2>
+      <div class="azioni"><a class="btn btn-giallo" href={mappe.indicazioni} target="_blank" rel="noopener">Indicazioni stradali</a><button class="btn btn-linea" type="button" data-apri-mappa>Mostra la mappa</button></div>
+      <p class="small muted">La mappa viene caricata da Google solo quando premi il pulsante.</p></div></div>
+  </section>
+</Base>
+<style>
+  .testa { padding: clamp(3.5rem, 8vw, 8rem) 0 clamp(2rem, 4vw, 3.5rem); } .testa .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 2rem; } .testa ul { font-size: var(--t-m); font-weight: 520; letter-spacing: -.02em; line-height: 1.5; } .testa a { text-decoration-thickness: 2px; text-underline-offset: .18em; }
+  .corpo { scroll-margin-top: var(--nav); } .m { grid-column: 1 / 8; } aside { grid-column: 9 / 13; } aside h2 { font-weight: 580; margin-bottom: 1rem; } aside h2:not(:first-child) { margin-top: 3rem; padding-top: 1.5rem; border-top: 3px solid var(--giallo); } address { font-style: normal; line-height: 1.6; margin-bottom: 1.25rem; } dl div { display: flex; justify-content: space-between; gap: 1rem; padding: .6rem 0; border-top: 1px solid var(--linea); } dt { color: var(--grafite); } dd { margin: 0; }
+  .quadro { position: relative; height: 88svh; min-height: 32rem; overflow: hidden; } .quadro > :global(picture), .quadro > :global(picture img) { width: 100%; height: 100%; object-fit: cover; } .sopra { position: absolute; inset: auto 0 0; padding-block: 12rem clamp(2rem, 5vw, 4.5rem); background: linear-gradient(transparent, rgb(0 0 0 / .85)); max-width: none; padding-inline: max(var(--pad), calc((100vw - var(--max)) / 2 + var(--pad))); } .sopra h2 { max-width: 9em; margin-bottom: 1.75rem; } .sopra .small { margin-top: 1rem; color: #d5d9d7; } .quadro :global(iframe) { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: #fff; }
+  .quadro :global(.via) { position: absolute; left: var(--pad); bottom: 2.5rem; z-index: 2; }
+  @media (max-width: 860px) { .m, aside { grid-column: 1 / -1; } aside { margin-top: 4rem; } }
+</style>
+<script>
+  const q = document.querySelector<HTMLElement>('[data-mappa]')!;
+  q.querySelector('[data-apri-mappa]')!.addEventListener('click', () => {
+    const f = document.createElement('iframe'); f.src = q.dataset.mappa!; f.title = 'Mappa: Lafer Group, Via A. Santurro 3, Meledo di Sarego'; f.referrerPolicy = 'no-referrer-when-downgrade'; f.allowFullscreen = true;
+    const via = q.querySelector('.btn-giallo')!.cloneNode(true) as HTMLElement; via.classList.add('via');
+    q.querySelector('.sopra')!.setAttribute('hidden', ''); (q.querySelector('.sopra') as HTMLElement).style.display = 'none'; q.append(f, via); f.focus();
+  });
+</script>

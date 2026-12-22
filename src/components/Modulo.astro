@@ -1,0 +1,50 @@
+---
+// Modulo di contatto: funziona con e senza JavaScript (public/api/contatti.php).
+import { prodotti } from '../data/prodotti';
+import { azienda } from '../data/azienda';
+const motivi = [['informazioni', 'Informazioni commerciali'], ['preventivo', 'Preventivo'], ['fast-one', 'Assistenza Fast-One'], ['visita', 'Visita in azienda']];
+---
+<form class="modulo" action="/api/contatti.php" method="post" data-modulo data-email={azienda.email}>
+  <fieldset class="motivi"><legend>Come possiamo aiutarti?</legend>
+    {motivi.map(([v, n], i) => <label><input type="radio" name="motivo" value={v} checked={i === 0} /><span>{n}</span></label>)}
+  </fieldset>
+  <div class="due">
+    <p class="c"><label for="m-nome">Nome</label><input id="m-nome" name="nome" autocomplete="given-name" required maxlength="80" /></p>
+    <p class="c"><label for="m-cognome">Cognome</label><input id="m-cognome" name="cognome" autocomplete="family-name" required maxlength="80" /></p>
+    <p class="c"><label for="m-azienda">Azienda</label><input id="m-azienda" name="azienda" autocomplete="organization" required maxlength="120" /></p>
+    <p class="c" data-per="visita" hidden><label for="m-prof">Professione</label><input id="m-prof" name="professione" autocomplete="organization-title" maxlength="120" disabled /></p>
+    <p class="c"><label for="m-email">E-mail</label><input id="m-email" name="email" type="email" autocomplete="email" required maxlength="160" /></p>
+    <p class="c"><label for="m-tel">Telefono <span class="muted">(facoltativo)</span></label><input id="m-tel" name="telefono" type="tel" autocomplete="tel" maxlength="40" pattern="[0-9+\(\)\/.\s\-]{5,}" title="Solo cifre, spazi e il segno +" /></p>
+    <p class="c sel" data-per="informazioni preventivo"><label for="m-prod">Prodotto <span class="muted">(facoltativo)</span></label><select id="m-prod" name="prodotto"><option value="">Non so ancora</option>{prodotti.map((p) => <option value={p.nome} data-slug={p.slug}>{p.nome}</option>)}</select></p>
+    <p class="c" data-per="visita" hidden><label for="m-data">Data preferita</label><input id="m-data" name="data" type="date" disabled /></p>
+    <fieldset class="c orario" data-per="visita" hidden disabled><legend>Orario preferito</legend>{[['mattino', 'Mattino'], ['pomeriggio', 'Pomeriggio'], ['nessuna', 'Nessuna preferenza']].map(([v, n], i) => <label><input type="radio" name="orario" value={v} checked={i === 2} /><span>{n}</span></label>)}</fieldset>
+  </div>
+  <p class="c"><label for="m-msg">Messaggio</label><textarea id="m-msg" name="messaggio" rows="5" required maxlength="4000"></textarea></p>
+  <p class="nota small muted" data-per="visita" hidden>Le visite sono solo su prenotazione, secondo disponibilità. Ti confermiamo data e orario.</p>
+  <p class="miele" aria-hidden="true"><label>Non compilare<input name="sito_web" tabindex="-1" autocomplete="off" /></label></p>
+  <input type="hidden" name="t" value="" />
+  <p class="consenso"><input type="checkbox" id="m-ok" name="privacy" value="1" required /><label for="m-ok">Ho letto l'<a href="/documenti/privacy/informativa-clienti.pdf" target="_blank" rel="noopener">informativa privacy</a> di Lafer Group.</label></p>
+  <div class="invio"><button class="btn" type="submit">Invia la richiesta</button><p class="esito" role="alert" data-esito></p></div>
+</form>
+<div class="fatto" data-fatto tabindex="-1" hidden><h2 class="t-l">Richiesta inviata.</h2><p class="lead">Grazie. Il servizio clienti ti risponderà all'indirizzo indicato.</p><button class="link" type="button" data-nuova>Scrivi un altro messaggio</button></div>
+<style>
+  fieldset { border: 0; padding: 0; margin: 0; min-width: 0; } legend { padding: 0; }
+  .motivi legend { font-size: var(--t-m); font-weight: 540; letter-spacing: -.02em; line-height: 1.15; margin-bottom: 1.25rem; }
+  .motivi { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 2.25rem; } .motivi legend { float: left; width: 100%; } .motivi legend + label { clear: both; }
+  .motivi label, .orario label { position: relative; cursor: pointer; } .motivi input, .orario input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+  .motivi span, .orario label span { display: block; padding: .75rem 1.05rem; border: 1.5px solid var(--ink); border-radius: var(--r); font-weight: 500; line-height: 1.2; transition: background-color .25s; }
+  .motivi input:checked + span, .orario input:checked + span { background: var(--giallo); } .motivi input:focus-visible + span, .orario input:focus-visible + span { outline: 3px solid var(--ink); outline-offset: 3px; }
+  .due { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem var(--gap); margin-bottom: 1.5rem; }
+  .c { display: flex; flex-direction: column; gap: .4rem; min-width: 0; } .c[hidden] { display: none; } .c > label, .orario legend { font-weight: 520; } .c .muted { font-weight: 400; }
+  .c > input, .c > textarea, .c > select { width: 100%; min-height: 3.25rem; padding: .8rem .95rem; border: 1.5px solid #7c8380; border-radius: var(--r); background: #fff; font: inherit; font-size: 1.0625rem; color: var(--ink); transition: border-color .2s, box-shadow .2s; }
+  .c > textarea { resize: vertical; line-height: 1.45; } .c > select { appearance: none; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23141716' stroke-width='2'%3E%3Cpath d='M1 1l5 5 5-5'/%3E%3C/svg%3E") right 1rem center no-repeat; padding-right: 2.5rem; }
+  .c > :is(input, textarea, select):focus { outline: none; border-color: var(--ink); box-shadow: 0 0 0 3px var(--giallo); }
+  .c > :is(input, textarea)[aria-invalid] { border-color: #b3261e; } .c :global(.err) { color: #9c1c15; font-size: .9375rem; }
+  .orario { grid-column: 1 / -1; } .orario legend { margin-bottom: .5rem; } .orario { flex-flow: row wrap; gap: .5rem; } .orario legend { float: left; width: 100%; }
+  .miele { position: absolute; left: -9999px; } .nota { margin-top: 1rem; }
+  .consenso { display: flex; gap: .75rem; align-items: flex-start; margin: 1.5rem 0; } .consenso input { width: 1.5rem; height: 1.5rem; flex: none; accent-color: var(--ink); margin: 0; }
+  .invio { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; } .btn[aria-busy=true] { opacity: .55; pointer-events: none; } .esito { flex: 1 1 18rem; font-weight: 500; } .esito:empty { display: none; }
+  .fatto { padding-block: 3rem; border-top: 5px solid var(--giallo); outline: none; } .fatto .lead { margin: 1rem 0 1.5rem; }
+  @media (max-width: 620px) { .due { grid-template-columns: 1fr; } .motivi { display: grid; } }
+</style>
+<script>import '../scripts/modulo';</script>

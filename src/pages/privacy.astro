@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+import { azienda } from '../data/azienda';
+const pdf = (x: string) => `/documenti/privacy/informativa-${x}.pdf`;
+---
+<Base titolo="Privacy e cookie | Lafer Group" descrizione="Come il sito Lafer Group tratta i dati: nessun cookie di profilazione, contenuti esterni caricati solo su richiesta, informative ufficiali da scaricare.">
+  <section class="testa su-lamiera"><div class="wrap"><h1 class="t-xl" data-titolo>Privacy e cookie</h1></div></section>
+  <section class="sez"><div class="wrap testo">
+    <p class="lead">Questo sito non usa cookie di profilazione, non misura le visite e non condivide dati con reti pubblicitarie.</p>
+    <h2 class="t-m">Titolare del trattamento</h2><p>{azienda.nome}, {azienda.uffici.via}, {azienda.uffici.cap} {azienda.uffici.citta} ({azienda.uffici.provincia}). E-mail <a href={`mailto:${azienda.email}`}>{azienda.email}</a>, PEC <a href={`mailto:${azienda.pec}`}>{azienda.pec}</a>.</p>
+    <h2 class="t-m">Modulo di contatto</h2><p>I dati inseriti nel modulo vengono spediti per e-mail a Lafer Group e usati per rispondere alla richiesta. Il sito non li archivia. Per limitare gli invii automatici il server conserva per dieci minuti un'impronta cifrata dell'indirizzo IP.</p>
+    <h2 class="t-m">Contenuti esterni</h2><p>I video di YouTube e la mappa di Google vengono caricati solo quando li apri. Da quel momento Google può ricevere il tuo indirizzo IP e impostare cookie secondo le <a href="https://policies.google.com/privacy?hl=it" target="_blank" rel="noopener">proprie norme sulla privacy</a>. I caratteri tipografici sono ospitati sul sito.</p>
+    <h2 class="t-m">Informative ufficiali</h2><ul><li><a href={pdf('clienti')} target="_blank" rel="noopener">Informativa per i clienti (PDF)</a></li><li><a href={pdf('fornitori')} target="_blank" rel="noopener">Informativa per i fornitori (PDF)</a></li><li><a href={pdf('candidati')} target="_blank" rel="noopener">Informativa per i candidati (PDF)</a></li></ul>
+    <h2 class="t-m">Segnalazioni</h2><p>Per le segnalazioni è attivo il <a href={azienda.whistleblowing} target="_blank" rel="noopener">canale whistleblowing</a> di Lafer Group.</p>
+  </div></section>
+</Base>
+<style>.testa { padding: clamp(3rem, 7vw, 6rem) 0 clamp(2rem, 4vw, 3rem); } .testo { max-width: calc(46rem + 2 * var(--pad)); margin-inline: 0 auto; padding-left: max(var(--pad), calc((100vw - var(--max)) / 2 + var(--pad))); box-sizing: content-box; } h2 { margin: 2.5rem 0 .6rem; } .testo li { padding: .35rem 0; } @media (max-width: 860px) { .testo { box-sizing: border-box; } }</style>

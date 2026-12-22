@@ -1,0 +1,87 @@
+---
+import Logo from './Logo.astro';
+import { azienda, mappe } from '../data/azienda';
+import { mega } from '../data/nav';
+const anno = 2026;
+---
+<footer class="piede su-lamiera">
+  <div class="wrap">
+    <div class="alto">
+      <a href="/" class="logo" aria-label="Lafer Group, pagina iniziale"><Logo completo /></a>
+      <address>
+        <strong>{azienda.nome}</strong><br />
+        Uffici: {azienda.uffici.via}<br />Magazzino: {azienda.magazzino.via}<br />
+        {azienda.uffici.cap} {azienda.uffici.citta} ({azienda.uffici.provincia})
+      </address>
+      <ul class="rec">
+        <li><a href={azienda.telefono.href}>{azienda.telefono.testo}</a></li>
+        <li><a href={`mailto:${azienda.email}`}>{azienda.email}</a></li>
+        <li><a href={mappe.indicazioni} target="_blank" rel="noopener">Indicazioni stradali</a></li>
+      </ul>
+    </div>
+
+    <nav class="colonne" aria-label="Piè di pagina">
+      <div class="larga">
+        <h2>Prodotti</h2>
+        <ul class="due">
+          {mega.flatMap((d) => d.prodotti).map((p) => <li><a href={`/prodotti/${p.slug}/`}>{p.nome}</a></li>)}
+          <li><a href="/prodotti/inox/">Inox</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Azienda</h2>
+        <ul>
+          <li><a href="/azienda/">Chi siamo</a></li>
+          <li><a href="/innovazione/">Innovazione e produzione</a></li>
+          <li><a href="/certificazioni/">Certificazioni</a></li>
+          <li><a href="/contatti/?motivo=visita#modulo">Visita l'azienda</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Strumenti</h2>
+        <ul>
+          <li><a href="/fast-one/">Fast-One</a></li>
+          <li><a href="/documentazione/">Documentazione</a></li>
+          <li><a href="/contatti/">Contatti</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Seguici</h2>
+        <ul>{azienda.social.map((s) => <li><a href={s.url} target="_blank" rel="noopener">{s.nome}</a></li>)}</ul>
+      </div>
+    </nav>
+
+    <div class="basso">
+      <p>© {anno} {azienda.nome} Partita IVA e C.F. {azienda.piva}. {azienda.registro}. Codice univoco {azienda.sdi}. PEC <a href={`mailto:${azienda.pec}`}>{azienda.pec}</a></p>
+      <ul>
+        <li><a href="/privacy/">Privacy e cookie</a></li>
+        <li><a href={azienda.whistleblowing} target="_blank" rel="noopener">Whistleblowing</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+<style>
+  .piede { padding-block: clamp(3rem, 6vw, 5rem) 2rem; font-size: var(--t-small); }
+  a { text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  address { font-style: normal; line-height: 1.6; }
+  .alto { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 2rem; align-items: start; padding-bottom: clamp(2.5rem, 5vw, 4rem); }
+  .logo :global(svg) { width: clamp(13rem, 20vw, 17rem); height: auto; }
+  .rec a { display: inline-block; padding: .2rem 0; font-size: 1.125rem; font-weight: 520; }
+  .colonne { display: grid; grid-template-columns: 2fr 1.4fr 1fr 1fr; gap: 2rem; padding-block: 2rem; border-top: 1px solid var(--linea); }
+  h2 { font-size: var(--t-small); font-weight: 600; letter-spacing: 0; margin-bottom: .75rem; line-height: 1.4; }
+  li a { display: inline-block; padding: .28rem 0; color: var(--grafite); }
+  li a:hover { color: var(--ink); }
+  .due { columns: 2; max-width: 24rem; }
+  .basso { display: flex; justify-content: space-between; gap: 1rem 2rem; flex-wrap: wrap; padding-top: 1.5rem; border-top: 1px solid var(--linea); color: var(--grafite); font-size: .875rem; }
+  .basso p { max-width: 62rem; }
+  .basso ul { display: flex; gap: 1.5rem; }
+  .basso li a { padding: 0; }
+  @media (max-width: 800px) {
+    .alto { grid-template-columns: 1fr; }
+    .colonne { grid-template-columns: 1fr 1fr; }
+    .larga { grid-column: 1 / -1; }
+    li a { padding: .5rem 0; }
+    .basso li a { padding: .5rem 0; }
+  }
+</style>

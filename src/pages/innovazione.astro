@@ -1,0 +1,126 @@
+---
+import Base from '../layouts/Base.astro';
+import Immagine from '../components/Immagine.astro';
+import Video from '../components/Video.astro';
+import Invito from '../components/Invito.astro';
+import { processi, servizi } from '../data/azienda';
+---
+<Base titolo="Innovazione e produzione | Lafer Group" descrizione="Punzonatura, piegatura, saldatura e verniciatura robotizzate, magazzini automatici e montaggio affidato a persone specializzate: 26.000 m² di produzione a Meledo di Sarego.">
+  <section class="su-nero apre" data-scura data-scena="apre">
+    <div class="palco">
+      <figure data-fondo><Immagine nome="punzonatura-2" alt="Testa di punzonatura che lavora una lamiera, con scintille" sizes="100vw" prioritaria /></figure>
+      <div class="wrap">
+        <h1 class="t-xxl" data-titolo>Tutta la produzione, sotto controllo.</h1>
+        <p class="lead" data-sale="0.25">Linee robotizzate di ultima generazione e persone specializzate. Ogni fase della lavorazione avviene dentro l'azienda.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sez intro"><div class="wrap"><p class="t-l" data-parole>Linee automatizzate e sistemi computerizzati ci permettono di operare velocemente, con efficienza, senza mai rinunciare all'affidabilità. Perché il risultato deve sempre essere un prodotto di qualità.</p></div></section>
+
+  <section id="processo" class="processo su-nero" data-scura data-scena="processo" aria-labelledby="pro-t">
+    <div class="palco">
+      <h2 id="pro-t" class="wrap t-m">Dalla lamiera all'armadio</h2>
+      <ol data-binario>
+        {processi.map((p, i) => (
+          <li data-fase>
+            <figure><Immagine nome={p.img} alt={`Reparto ${p.nome.toLowerCase()} Lafer`} sizes="(max-width: 860px) 100vw, 60vw" /></figure>
+            <div><span class="n num">{i + 1}</span><h3 class="t-l">{p.nome}</h3><p class="lead">{p.testo}</p></div>
+          </li>
+        ))}
+      </ol>
+      <div class="lamiera" aria-hidden="true"><span data-lamiera></span></div>
+    </div>
+  </section>
+
+  <section id="linee" class="sez linee">
+    <div class="wrap griglia">
+      <h2 class="t-xl" data-titolo>Il robot ripete.<br />La persona decide.</h2>
+      <figure class="foto a" data-par="6"><Immagine nome="simulazione" alt="Simulazione tridimensionale di una pressa e del suo robot" sizes="(max-width: 760px) 100vw, 50vw" /></figure>
+      <div class="tx1"><p class="lead" data-sale>Il ciclo si prepara al computer, con la simulazione del robot e del pezzo. Poi si passa alla macchina.</p></div>
+      <figure class="foto b" data-par="6"><Immagine nome="controllo-touch" alt="Operatore al pannello touch di una macchina" sizes="(max-width: 760px) 70vw, 34vw" /></figure>
+      <figure class="foto c" data-par="6"><Immagine nome="saldatore" alt="Saldatore al lavoro su un telaio" sizes="(max-width: 760px) 100vw, 50vw" /></figure>
+      <div class="tx2"><p class="lead" data-sale>Oltre 120 operatori specializzati conducono le linee, saldano, montano e verificano. Sono loro a chiudere ogni commessa.</p><a class="link" href="/azienda/#persone" data-sale>Le persone di Lafer</a></div>
+    </div>
+  </section>
+
+  <section class="film"><Video v="produzione" grande /></section>
+
+  <section class="sez capacita su-lamiera" aria-labelledby="cap-t">
+    <div class="wrap">
+      <h2 id="cap-t" class="t-l" data-titolo>Capacità produttiva</h2>
+      <dl>
+        <div class="g"><dt>metri quadrati di produzione</dt><dd class="num"><span data-conta="26000" data-w="125">26.000</span></dd></div>
+        <div><dt>commesse ogni mese</dt><dd><small>oltre</small> <span data-conta="1000" data-w="104">1000</span></dd></div>
+        <div><dt>operatori specializzati</dt><dd><small>oltre</small> <span data-conta="120" data-w="86">120</span></dd></div>
+        <div><dt>ore per la consegna delle serie a magazzino</dt><dd>24/48</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section id="logistica" class="sez log">
+    <div class="wrap griglia">
+      <figure class="foto a" data-par="6"><Immagine nome="magazzino-automatico" alt="Magazzino automatico verticale nello stabilimento" sizes="(max-width: 760px) 100vw, 60vw" /></figure>
+      <div class="tx"><h2 class="t-xl" data-titolo>Il magazzino si muove da solo.</h2><p class="lead" data-sale>Dal 2018 i magazzini automatici sono presenti in tutti gli stabilimenti, per ottimizzare logistica e produttività.</p></div>
+      <figure class="foto b" data-par="5"><Immagine nome="commessa" alt="Lettura del codice a barre di un foglio di commessa" sizes="(max-width: 760px) 100vw, 34vw" /><figcaption class="didascalia">Ogni foglio di commessa ha i suoi codici.</figcaption></figure>
+      <figure class="foto c" data-par="5"><Immagine nome="linea" alt="Nastro di trasporto con componenti imbustati" sizes="(max-width: 760px) 100vw, 50vw" /></figure>
+    </div>
+  </section>
+
+  <section class="su-nero sez qual" data-scura>
+    <div class="wrap griglia">
+      <h2 class="t-xl" data-titolo>Controllo qualità</h2>
+      <div class="tx"><p class="lead" data-sale>Il sistema di produzione è certificato UNI EN ISO 9001. Gli armadi e i sistemi sbarre vengono poi provati in laboratori esterni: corto circuito, arco interno, sisma, sovratemperatura, protezione e urti.</p><a class="link" href="/certificazioni/" data-sale>Certificazioni e prove</a></div>
+      <figure class="foto" data-par="5"><Immagine nome="prova-sismica" alt="Armadi Lafer durante la prova sismica" sizes="(max-width: 760px) 100vw, 90vw" /></figure>
+    </div>
+  </section>
+
+  <section id="servizi" class="sez serv">
+    <div class="wrap griglia">
+      <h2 class="t-xl" data-titolo>Tu progetti e cabli. Al resto pensiamo noi.</h2>
+      <ul>{servizi.map((s) => <li data-sale><h3 class="t-m">{s.titolo}</h3><p class="muted">{s.testo}</p></li>)}</ul>
+    </div>
+  </section>
+  <Invito titolo="Entra in produzione." testo="Le visite sono solo su prenotazione, secondo disponibilità. Alla fine ti aspetta lo showroom, con un mini-corso su Fast-One." href="/contatti/?motivo=visita#modulo" azione="Prenota una visita" secondaria={{ href: '/contatti/#modulo', testo: 'Richiedi informazioni' }} />
+</Base>
+<style>
+  .apre .palco { position: relative; min-height: 100svh; margin-top: calc(var(--nav) * -1); overflow: hidden; display: flex; align-items: flex-end; }
+  :global(.mosso) .apre { height: 160svh; } :global(.mosso) .apre .palco { position: sticky; top: 0; height: 100svh; }
+  .apre figure { position: absolute; inset: 0; } .apre figure :global(picture), .apre figure :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .apre figure::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, rgb(0 0 0 / .82), rgb(0 0 0 / .1) 70%, rgb(0 0 0 / .45)); }
+  .apre .wrap { position: relative; z-index: 2; padding-bottom: clamp(2.5rem, 7svh, 5rem); width: 100%; display: grid; grid-template-columns: 1fr 22rem; gap: 1.5rem 3rem; align-items: end; }
+  h1 { font-size: clamp(3rem, 9.4vw, 9.75rem); max-width: 7.4em; }
+  .intro p { max-width: 21em; font-weight: 520; line-height: 1.08; }
+
+  .processo h2 { padding-top: calc(var(--nav) + 4svh); }
+  .processo ol { padding: 2rem var(--pad) var(--sez); display: grid; gap: 3.5rem; }
+  .processo li figure { background: #1a1c1b; overflow: hidden; } .processo li :global(img) { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+  .processo li > div { position: relative; padding-top: 1.25rem; } .processo .lead { color: var(--muted); max-width: 27rem; margin-top: .6rem; }
+  .n { display: inline-block; font-weight: 580; color: var(--giallo); font-size: var(--t-m); margin-bottom: .2rem; } .lamiera { display: none; }
+  @media (min-width: 861px) {
+    :global(.mosso) .processo { height: 640svh; }
+    :global(.mosso) .processo .palco { position: sticky; top: 0; height: 100svh; overflow: hidden; display: flex; flex-direction: column; }
+    :global(.mosso) .processo ol { display: flex; gap: 0; padding: 4svh 0 0 max(var(--pad), calc((100vw - var(--max)) / 2 + var(--pad))); flex: 1; width: max-content; will-change: transform; }
+    :global(.mosso) .processo li { width: 74vw; display: grid; grid-template-columns: 46vw 1fr; gap: 3vw; align-items: end; padding-bottom: 11svh; }
+    :global(.mosso) .processo li figure { height: 70svh; } :global(.mosso) .processo li :global(picture) { display: block; height: 100%; width: 116%; max-width: none; margin-left: -8%; } :global(.mosso) .processo li :global(img) { height: 100%; aspect-ratio: auto; }
+    :global(.mosso) .processo li > div { padding: 0 3vw 0 0; } :global(.mosso) .processo .t-l { font-size: clamp(2rem, 3.4vw, 3.5rem); }
+    :global(.mosso) .lamiera { display: block; position: absolute; left: 0; right: 0; bottom: 5svh; height: 3px; background: #2c302e; } .lamiera span { display: block; height: 100%; background: var(--giallo); transform: scaleX(0); transform-origin: 0 50%; }
+    :global(html:not(.mosso)) .processo ol { grid-template-columns: 1fr 1fr 1fr; gap: 4rem var(--gap); }
+  }
+
+  .linee .griglia { row-gap: clamp(2rem, 5vw, 5rem); } .linee h2 { grid-column: 1 / 10; }
+  .foto :global(picture) { height: 100%; }
+  .linee .a { grid-column: 1 / 8; aspect-ratio: 4 / 3; margin-left: calc(var(--pad) * -1); } .tx1 { grid-column: 8 / 13; align-self: end; } .linee .b { grid-column: 1 / 5; aspect-ratio: 4 / 5; } .linee .c { grid-column: 6 / 13; aspect-ratio: 4 / 3; margin-right: calc(var(--pad) * -1); } .tx2 { grid-column: 6 / 11; }
+  .film { padding-bottom: var(--sez); }
+  .capacita dl { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: clamp(2.5rem, 6vw, 5rem) 3rem; margin-top: 2rem; } .capacita dl div { display: flex; flex-direction: column-reverse; justify-content: flex-end; }
+  .capacita .g { grid-column: 1 / -1; } .capacita dd { margin: 0; font-size: clamp(2.75rem, 6vw, 6rem); font-weight: 580; letter-spacing: -.04em; line-height: 1; white-space: nowrap; } .capacita .g dd { font-size: min(23vw, 24rem); line-height: .86; margin-left: -.045em; } .capacita small { font-size: .3em; letter-spacing: 0; font-weight: 440; } .capacita dt { margin-top: .75rem; color: var(--grafite); max-width: 14rem; } .capacita .g dt { max-width: none; font-size: var(--t-s); margin-top: 1.25rem; }
+  .log .griglia { row-gap: clamp(2rem, 5vw, 5rem); } .log .a { grid-column: 1 / 8; aspect-ratio: 4 / 3.6; margin-left: calc(var(--pad) * -1); } .log .tx { grid-column: 8 / 13; align-self: center; } .log .tx h2 { font-size: clamp(2.5rem, 5vw, 5rem); } .log .tx .lead { margin-top: 1.5rem; } .log .b { grid-column: 2 / 6; aspect-ratio: auto; } .log .b :global(img) { aspect-ratio: 4 / 5; } .log .b :global(picture) { overflow: hidden; display: block; height: auto; } .log .c { grid-column: 7 / 13; aspect-ratio: 4 / 3; align-self: start; }
+  .qual .griglia { row-gap: clamp(2rem, 5vw, 5rem); } .qual h2 { grid-column: 1 / 7; } .qual .tx { grid-column: 7 / 13; } .qual .tx .lead { color: var(--muted); } .qual .foto { grid-column: 1 / -1; aspect-ratio: 16 / 8; }
+  .serv h2 { grid-column: 1 / 7; position: sticky; top: 7rem; align-self: start; font-size: clamp(2.5rem, 5.2vw, 5.25rem); } .serv ul { grid-column: 8 / 13; } .serv li { padding-block: 1.75rem; border-top: 1px solid var(--linea); } .serv li p { margin-top: .4rem; }
+  .tx .link, .tx2 .link { margin-top: 1rem; }
+  @media (max-width: 860px) {
+    .apre .wrap { grid-template-columns: 1fr; } .processo ol { gap: 3rem; } .processo li figure { margin-inline: calc(var(--pad) * -1); }
+    .linee h2, .linee .a, .tx1, .tx2, .linee .c, .log .a, .log .tx, .log .c, .qual h2, .qual .tx, .serv h2, .serv ul { grid-column: 1 / -1; } .linee .a, .log .a, .qual .foto { margin-inline: calc(var(--pad) * -1); } .linee .b { grid-column: 1 / 9; } .log .b { grid-column: 4 / 13; } .qual .foto { aspect-ratio: 3 / 2; }
+    .serv h2 { position: static; margin-bottom: 1.5rem; } .capacita dl { grid-template-columns: 1fr; } .capacita .g dd { font-size: 20vw; }
+  }
+</style>

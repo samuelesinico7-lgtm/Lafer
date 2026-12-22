@@ -1,0 +1,60 @@
+---
+import Base from '../layouts/Base.astro';
+import Immagine from '../components/Immagine.astro';
+import Video from '../components/Video.astro';
+import Invito from '../components/Invito.astro';
+import { categorie, prove, norme, type Categoria } from '../data/prove';
+const ordine: Categoria[] = ['corto', 'arco', 'sismica', 'temperatura', 'ip', 'ik'];
+// Traccia decorativa di un sismogramma, deterministica.
+const punti = Array.from({ length: 241 }, (_, i) => { const x = i / 240; const a = Math.exp(-(((x - 0.42) / 0.2) ** 2)) + 0.35 * Math.exp(-(((x - 0.72) / 0.12) ** 2)) + 0.015; return `${(x * 1600).toFixed(1)},${(110 + 100 * a * Math.sin(i * 2.4) * (0.6 + 0.4 * Math.sin(i * 0.77))).toFixed(1)}`; });
+---
+<Base titolo="Certificazioni e qualità | Lafer Group" descrizione="UNI EN ISO 9001 e 33 prove di tipo su armadi e sistemi sbarre Lafer: corto circuito fino a 150 kA, arco interno, sisma, sovratemperatura, gradi IP e IK.">
+  <section class="su-nero testa" data-scura>
+    <div class="wrap"><h1 class="t-xxl" data-titolo>Sulla qualità non si scherza.</h1><p class="lead muted" data-sale="0.2">Quella di Lafer è certificata. Il sistema di produzione risponde alla UNI EN ISO 9001 e gli armadi sono stati provati presso CESI, IPH Berlino ed Eurofins.</p></div>
+  </section>
+
+  <section class="su-nero sisma" data-scura data-scena="sisma" aria-labelledby="sis-t">
+    <figure class="foto"><Immagine nome="prova-sismica" alt="Armadi Lafer sulla tavola vibrante durante la prova sismica" sizes="100vw" /></figure>
+    <svg viewBox="0 0 1600 220" preserveAspectRatio="none" aria-hidden="true"><polyline points={punti.join(' ')} pathLength="1" data-traccia /></svg>
+    <div class="wrap griglia"><h2 id="sis-t" class="t-xl" data-titolo>Tremano. Restano in piedi.</h2><div><p class="lead muted" data-sale>Easy 630, Compact, PW-Tech, MC-Cub e ME-Cub hanno superato il test antisismico a 1&nbsp;g.</p></div></div>
+  </section>
+
+  <section class="sez forza"><div class="wrap">
+    <h2 class="sr">I valori più alti raggiunti</h2>
+    <ul><li><p><span data-conta="150" data-w="125">150</span><i>kA</i></p><span class="lead">Corto circuito per 1&nbsp;s<br />PW-Tech, 6300&nbsp;A</span></li><li><p><span data-conta="100" data-w="110">100</span><i>kA</i></p><span class="lead">Arco interno per 300&nbsp;ms<br />PW-Tech</span></li><li><p><i>IP</i><span data-conta="56" data-w="96">56</span></p><span class="lead">Grado di protezione<br />Compact</span></li><li><p><i>IK</i><span data-conta="10" data-w="90">10</span></p><span class="lead">Impatto meccanico<br />PW-Tech</span></li></ul>
+  </div></section>
+
+  <section id="prove" class="su-lamiera sez tutte" data-scena="prove" aria-labelledby="pr-t">
+    <div class="wrap">
+      <h2 id="pr-t" class="t-xl" data-titolo>Tutte le prove</h2>
+      <fieldset><legend class="sr">Filtra per tipo di prova</legend>
+        <label><input type="radio" name="cat" value="" checked /><span>Tutte <small class="num">{prove.length}</small></span></label>
+        {ordine.map((c) => <label><input type="radio" name="cat" value={c} /><span>{categorie[c]} <small class="num">{prove.filter((p) => p.cat === c).length}</small></span></label>)}
+      </fieldset>
+      <p class="sr" role="status" data-esito></p>
+      <table><thead><tr><th scope="col">Risultato</th><th scope="col">Prova</th><th scope="col">Prodotto</th><th scope="col">Certificato n.</th></tr></thead>
+        <tbody>{ordine.flatMap((c) => prove.filter((p) => p.cat === c)).map((p) => <tr data-cat={p.cat}><th scope="row">{p.valore.replace(/(\d) (kA|s|ms|g)\b/g, '$1\u00a0$2')}</th><td>{p.oggetto.replace(/ A$/, '\u00a0A')}</td><td>{p.su}</td><td class="num">{p.n}</td></tr>)}</tbody></table>
+      <p class="muted nota">I numeri identificano i rapporti di prova pubblicati da Lafer. Per riceverne copia, <a href="/contatti/#modulo">scrivi al servizio clienti</a>.</p>
+    </div>
+  </section>
+
+  <section class="sez norme"><div class="wrap griglia"><h2 class="t-xl" data-titolo>Le norme che seguiamo</h2><dl>{norme.map((n) => <div data-sale><dt class="t-m">{n.sigla}</dt><dd class="muted">{n.testo}</dd></div>)}<div data-sale><dt class="t-m">Marcatura CE</dt><dd class="muted">Disponibile su richiesta.</dd></div></dl></div></section>
+  <section class="film"><Video v="sismico" grande /></section>
+  <Invito titolo="Ti serve un certificato?" testo="Indica il prodotto e la prova: il servizio clienti ti risponde con la documentazione disponibile." />
+</Base>
+<style>
+  .testa { padding: clamp(4rem, 10vw, 10rem) 0 clamp(3rem, 6vw, 6rem); } h1 { max-width: 7em; } .testa .lead { margin-top: clamp(2rem, 4vw, 3.5rem); max-width: 36rem; margin-left: auto; }
+  .sisma { position: relative; padding-bottom: var(--sez); overflow: hidden; } .sisma .foto { aspect-ratio: 16 / 8.4; max-height: 96svh; width: 100%; } .sisma .foto :global(picture) { display: block; height: 100%; } .sisma .foto::after { content: ''; position: absolute; inset: 40% 0 0; background: linear-gradient(transparent, #000); }
+  svg { position: relative; z-index: 2; display: block; width: 100%; height: clamp(7rem, 16vw, 15rem); margin-top: clamp(-9rem, -9vw, -4rem); overflow: visible; } polyline { fill: none; stroke: var(--giallo); stroke-width: 2.5; vector-effect: non-scaling-stroke; }
+  .sisma .griglia { margin-top: 2rem; align-items: end; } .sisma h2 { grid-column: 1 / 9; } .sisma .griglia > div { grid-column: 9 / 13; }
+  .forza ul { display: grid; } .forza li { display: flex; justify-content: space-between; align-items: end; gap: 2rem; padding-block: clamp(1rem, 2vw, 2rem); } .forza p { font-size: min(21vw, 21rem); font-weight: 600; line-height: .82; letter-spacing: -.05em; white-space: nowrap; margin-left: -.03em; } .forza i { font-style: normal; font-size: .32em; letter-spacing: -.01em; margin-inline: .14em; font-weight: 540; } .forza i:first-child { margin-left: 0; } .forza .lead { text-align: right; min-width: 13rem; }
+  fieldset { border: 0; margin: clamp(2rem, 4vw, 3.5rem) 0 1.5rem; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem; } fieldset label { position: relative; cursor: pointer; } fieldset input { position: absolute; inset: 0; opacity: 0; cursor: pointer; } fieldset span { display: block; padding: .7rem 1rem; border: 1.5px solid var(--ink); border-radius: var(--r); font-weight: 500; line-height: 1.2; transition: background-color .25s, color .25s; } fieldset small { font-weight: 400; margin-left: .25em; } fieldset input:checked + span { background: var(--ink); color: #fff; } fieldset input:focus-visible + span { outline: 3px solid var(--ink); outline-offset: 3px; }
+  table { width: 100%; border-collapse: collapse; } th, td { text-align: left; padding: 1rem 1.5rem 1rem 0; border-top: 1px solid #ccd1ce; vertical-align: baseline; } thead th { font-weight: 400; font-size: var(--t-small); color: var(--grafite); border: 0; } tbody th { font-size: clamp(1.25rem, 1.8vw, 1.75rem); font-weight: 580; letter-spacing: -.02em; width: 24%; white-space: nowrap; } td:nth-child(3) { font-weight: 500; } td:last-child { padding-right: 0; color: var(--grafite); }
+  .nota { margin-top: 1.5rem; }
+  .norme h2 { grid-column: 1 / 7; } .norme dl { grid-column: 7 / 13; } .norme dl div { padding: 1.5rem 0; border-top: 1px solid var(--linea); } dd { margin: .25rem 0 0; } .film { padding-bottom: var(--sez); }
+  @media (max-width: 760px) {
+    .sisma .foto { aspect-ratio: 4 / 5; } .sisma h2, .sisma .griglia > div, .norme h2, .norme dl { grid-column: 1 / -1; } .sisma .griglia > div, .norme dl { margin-top: 1.5rem; } .forza p { font-size: 27vw; } .forza li { display: block; } .forza .lead { display: block; text-align: left; margin-top: .75rem; }
+    thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } tbody tr { display: grid; grid-template-columns: 1fr auto; padding: 1rem 0; border-top: 1px solid #ccd1ce; gap: .15rem 1rem; } tbody tr[hidden] { display: none; } tbody th, td { border: 0; padding: 0; width: auto; } td:nth-child(2) { grid-column: 1 / -1; grid-row: 2; } td:nth-child(3) { text-align: right; align-self: center; } td:last-child { font-size: .875rem; grid-column: 1 / -1; }
+    fieldset { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: calc(var(--pad) * -1); padding: 5px var(--pad); } fieldset span { white-space: nowrap; }
+  }
+</style>

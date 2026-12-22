@@ -1,0 +1,20 @@
+---
+// <picture> AVIF + WebP a più larghezze, con dimensioni esplicite (nessun salto di layout).
+import indice from '../data/images.json';
+interface Props { nome: string; alt: string; sizes?: string; prioritaria?: boolean; class?: string; imgClass?: string; vt?: string; max?: number }
+const { nome, alt, sizes = '100vw', prioritaria = false, class: cls, imgClass, vt, max = 9999 } = Astro.props;
+const dati = (indice as Record<string, { w: number; h: number; s: number[] }>)[nome];
+if (!dati) throw new Error(`Immagine mancante: ${nome}`);
+const w = dati.s.filter((x, i) => x <= max || i === 0);
+const set = (f: string) => w.map((x) => `/img/${nome}-${x}.${f} ${x}w`).join(', ');
+const base = w.find((x) => x >= 1000) ?? w[w.length - 1];
+---
+<picture class={cls}>
+  <source type="image/avif" srcset={set('avif')} sizes={sizes} />
+  <img
+    src={`/img/${nome}-${base}.webp`} srcset={set('webp')} sizes={sizes} alt={alt}
+    width={dati.w} height={dati.h} class={imgClass}
+    loading={prioritaria ? 'eager' : 'lazy'} fetchpriority={prioritaria ? 'high' : undefined} decoding="async"
+    style={vt ? `view-transition-name:${vt}` : undefined}
+  />
+</picture>

@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+import Documenti from '../components/Documenti.astro';
+import docs from '../data/documenti.json';
+import { prodotti, divisioni } from '../data/prodotti';
+const nomi = Object.fromEntries(prodotti.map((p) => [p.slug, p.nome]));
+const ordine = ['Lafer Group', ...divisioni.flatMap((d) => d.prodotti), 'inox', 'Accessori interni', 'Cablaggio', 'Manuali'];
+const gruppi = ordine.map((g) => ({ g, nome: nomi[g] ?? g, lista: docs.filter((d) => d.gruppo === g).map((d) => ({ ...d, gruppo: nomi[g] ?? g })) })).filter((x) => x.lista.length);
+const tipi = [['', 'Tutti'], ['Dépliant', 'Dépliant'], ['Catalogo', 'Cataloghi'], ['Datasheet', 'Datasheet'], ['Istruzioni', 'Istruzioni'], ['Manuale', 'Manuali'], ['Modulo', 'Moduli di costruzione']];
+---
+<Base titolo="Documentazione | Cataloghi, datasheet e istruzioni Lafer" descrizione={`${docs.length} documenti ufficiali Lafer da scaricare: catalogo generale, dépliant, cataloghi tecnici, datasheet, istruzioni di montaggio e moduli di costruzione.`}>
+  <section class="testa su-lamiera"><div class="wrap"><h1 class="t-xxl" data-titolo>Documenti</h1><p class="lead" data-sale="0.15">{docs.length} documenti ufficiali, dal catalogo generale alle istruzioni di montaggio.</p></div></section>
+  <div class="arch" data-scena="archivio">
+    <form class="cerca" role="search" onsubmit="return false" data-cerca><div class="wrap">
+      <label class="q"><span class="sr">Cerca un documento</span><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M13.5 13.5L19 19M8.5 15a6.5 6.5 0 100-13 6.5 6.5 0 000 13z" fill="none" stroke="currentColor" stroke-width="2" /></svg><input type="search" name="q" placeholder="Cerca per prodotto o accessorio" autocomplete="off" /></label>
+      <fieldset><legend class="sr">Tipo di documento</legend>{tipi.map(([v, n], i) => <label><input type="radio" name="tipo" value={v} checked={i === 0} /><span>{n}</span></label>)}</fieldset>
+      <p class="small" role="status" data-esito>{docs.length} documenti</p></div></form>
+    <div class="wrap elenco">
+      {gruppi.map((x) => <section class="griglia" data-gruppo><h2 class="t-l">{x.nome}</h2><div><Documenti dati={x.lista} />{nomi[x.g] && <a class="link" href={`/prodotti/${x.g}/`}>Vai a {x.nome}</a>}</div></section>)}
+      <div class="nulla" data-nulla hidden><p class="t-m">Nessun documento trovato.</p><p>Prova con il nome di una serie, oppure <a href="/contatti/#modulo">chiedilo al servizio clienti</a>.</p></div>
+    </div>
+  </div>
+</Base>
+<style>
+  .testa { padding: clamp(3.5rem, 8vw, 8rem) 0 clamp(2rem, 4vw, 3.5rem); } .testa .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 1.5rem 3rem; } .testa .lead { max-width: 22rem; }
+  .cerca { position: sticky; top: var(--nav); z-index: 20; background: rgb(241 243 242 / .92); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); border-block: 1px solid var(--linea); } .cerca .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.25rem; padding-block: .6rem; }
+  .q { position: relative; flex: 1 1 18rem; max-width: 26rem; } .q svg { position: absolute; left: .9rem; top: 50%; translate: 0 -50%; } .q input { width: 100%; height: 3rem; padding: 0 1rem 0 2.75rem; border: 1.5px solid #7c8380; border-radius: var(--r); background: #fff; font: inherit; } .q input:focus { outline: none; border-color: var(--ink); box-shadow: 0 0 0 3px var(--giallo); }
+  fieldset { border: 0; padding: 0; margin: 0; display: flex; gap: .15rem; min-width: 0; } fieldset label { position: relative; cursor: pointer; } fieldset input { position: absolute; inset: 0; opacity: 0; cursor: pointer; } fieldset span { display: block; padding: .7rem .8rem; border-radius: var(--r); font-size: var(--t-small); font-weight: 500; white-space: nowrap; transition: background-color .25s; } fieldset input:checked + span { background: var(--giallo); } fieldset input:focus-visible + span { outline: 3px solid var(--ink); outline-offset: -3px; } .cerca .small { margin-left: auto; font-weight: 520; }
+  .elenco { padding-block: clamp(3rem, 6vw, 5rem) var(--sez); min-height: 80svh; } .elenco section { margin-bottom: clamp(3.5rem, 6vw, 5.5rem); } .elenco section[hidden], .elenco :global(li[hidden]) { display: none; } .elenco h2 { grid-column: 1 / 6; font-size: clamp(1.875rem, 3.2vw, 3rem); } .elenco section > div { grid-column: 6 / 13; } .elenco .link { margin-top: .75rem; } .nulla p + p { margin-top: .5rem; }
+  @media (max-width: 860px) { .elenco h2, .elenco section > div { grid-column: 1 / -1; } .elenco section > div { margin-top: 1.25rem; } .q { max-width: none; flex-basis: 100%; } fieldset { overflow-x: auto; scrollbar-width: none; margin-inline: calc(var(--pad) * -1); padding-inline: var(--pad); } .cerca .small { display: none; } }
+</style>

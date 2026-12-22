@@ -1,0 +1,28 @@
+---
+import Immagine from '../Immagine.astro';
+import { azienda } from '../../data/azienda';
+---
+<section class="fast sez" data-scena="laptop" aria-labelledby="fast-t">
+  <div class="wrap">
+    <h2 id="fast-t" class="t-xl" data-titolo>Immagina il quadro. Con Fast-One lo realizzi.</h2>
+    <figure class="pc" data-pc><Immagine nome="fast-one-laptop" alt="Fast-One in uso: fronte quadro di un Power Center con sbarre e interruttori" sizes="(max-width: 760px) 100vw, 72vw" /></figure>
+    <div class="piede-f">
+      <p class="lead">Il primo configuratore universale di quadri elettrici disegna il fronte quadro, calcola la sovratemperatura e genera lista componenti e preventivo.</p>
+      <ul>
+        <li><b>Gratuito</b> per Windows 10 e 11</li>
+        <li><b>Multimarca</b>, con ogni interruttore</li>
+        <li><b>Cinque lingue</b>, esporta in DWG e PDF</li>
+      </ul>
+      <div class="azioni"><a class="btn" href="/fast-one/">Scopri Fast-One</a><a class="btn btn-linea" href="/fast-one/#download">Scarica gratis</a></div>
+    </div>
+  </div>
+</section>
+<style>
+  .fast { overflow: hidden; }
+  h2 { max-width: 13em; }
+  .pc { width: min(100%, 74rem); margin: clamp(1.5rem, 4vw, 4rem) auto clamp(2rem, 4vw, 4rem); }
+  .piede-f { display: grid; grid-template-columns: 5fr 4fr auto; gap: 2rem clamp(2rem, 5vw, 5rem); align-items: start; }
+  li { padding: .3rem 0; } li b { font-weight: 600; }
+  @media (max-width: 1100px) { .piede-f { grid-template-columns: 1fr 1fr; } .azioni { grid-column: 1 / -1; } }
+  @media (max-width: 760px) { .piede-f { grid-template-columns: 1fr; } .pc { width: 118%; margin-left: -9%; } }
+</style>

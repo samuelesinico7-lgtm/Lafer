@@ -1,0 +1,89 @@
+---
+// Una gamma da 250 a 6300 A: la larghezza del carattere cresce con la corrente nominale.
+import Immagine from '../Immagine.astro';
+import { perSlug, larghezza } from '../../data/prodotti';
+const passi = ['quick', 'slim', 'easy', 'compact', 'automation', 'pw-tech'].map((s) => perSlug[s]);
+const altezza: Record<string, number> = { quick: 78, slim: 90, easy: 91, compact: 91, automation: 91, 'pw-tech': 100 };
+---
+<section class="scala" data-scena="scala" aria-labelledby="scala-t">
+  <div class="palco">
+    <h2 id="scala-t" class="wrap t-m">Una gamma, da 250 a 6300 ampere.</h2>
+    <div class="conta" aria-hidden="true" data-conta-a><span class="num" data-valore>250</span><i>A</i></div>
+    <ol class="passi">
+      {passi.map((p, i) => (
+        <li data-passo data-a={p.ampere} data-w={larghezza(p.ampere)}>
+          <figure style={`--h:${altezza[p.slug]}%`} data-armadio><Immagine nome={p.img} alt={`Armadio Lafer ${p.nome}`} sizes="(max-width: 760px) 60vw, 38vw" /></figure>
+          <div class="info" data-info>
+            <p class="amp num" style={`font-stretch:${larghezza(p.ampere)}%`}>{p.ampere} A</p>
+            <h3 class="t-l">{p.nome}</h3>
+            <p class="muted">{p.sintesi}</p>
+            <a class="link" href={`/prodotti/${p.slug}/`}>Scopri {p.nome}</a>
+          </div>
+        </li>
+      ))}
+    </ol>
+    <div class="wrap regolo" data-regolo>
+      <div class="barra-corrente"><span data-corrente></span></div>
+      <ul>{passi.map((p, i) => <li><button type="button" data-salta={i}><span class="nome">{p.nome}</span></button></li>)}</ul>
+    </div>
+  </div>
+</section>
+<style>
+  .scala { position: relative; background: #fff; }
+  .conta, .regolo { display: none; }
+  /* Senza animazioni: un elenco leggibile */
+  .palco { padding-block: var(--sez); }
+  .passi { max-width: var(--max); margin: 3rem auto 0; padding-inline: var(--pad); display: grid; grid-template-columns: repeat(3, 1fr); gap: 4rem 2rem; }
+  .passi figure { height: 22rem; display: flex; align-items: flex-end; }
+  .passi figure :global(picture) { height: 100%; display: flex; align-items: flex-end; }
+  .passi figure :global(img) { width: auto; height: auto; max-height: var(--h); object-fit: contain; }
+  .info { margin-top: 1.5rem; }
+  .amp { font-weight: 560; }
+  .info .muted { margin: .5rem 0 .25rem; }
+
+  :global(.mosso) .scala { height: 620svh; }
+  :global(.mosso) .palco { position: sticky; top: 0; height: 100svh; min-height: 36rem; padding: 0; overflow: hidden; }
+  :global(.mosso) .scala h2 { position: absolute; left: 0; right: 0; top: calc(var(--nav) + clamp(1.5rem, 5svh, 3.5rem)); }
+  :global(.mosso) .conta { display: flex; align-items: baseline; position: absolute; left: max(var(--pad), calc((100vw - var(--max)) / 2 + var(--pad))); top: 22svh; font-size: min(17.2vw, 38svh); line-height: .8; font-weight: 600; letter-spacing: -.05em; margin-left: -.05em; font-stretch: 62%; white-space: nowrap; }
+  .conta i { font-style: normal; font-size: .3em; font-weight: 520; letter-spacing: 0; margin-left: .22em; }
+  :global(.mosso) .passi { position: absolute; inset: 0; display: block; margin: 0; max-width: none; padding: 0; }
+  :global(.mosso) .passi li { position: absolute; inset: 0; visibility: hidden; }
+  :global(.mosso) .passi li:first-child { visibility: visible; }
+  :global(.mosso) .passi figure { position: absolute; right: max(var(--pad), calc((100vw - var(--max)) / 2 + var(--pad))); bottom: 15svh; height: 70svh; width: 40vw; max-width: 44rem; justify-content: center; will-change: transform; }
+  :global(.mosso) .info { position: absolute; left: max(var(--pad), calc((100vw - var(--max)) / 2 + var(--pad))); bottom: 17svh; width: min(24rem, 42vw); margin: 0; }
+  :global(.mosso) .amp { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  :global(.mosso) .regolo { display: block; position: absolute; left: 0; right: 0; bottom: 0; padding-bottom: clamp(1rem, 3svh, 2rem); }
+  .barra-corrente { height: 3px; background: var(--lamiera-2); overflow: hidden; }
+  .barra-corrente span { display: block; height: 100%; background: var(--ink); transform: scaleX(.02); transform-origin: 0 50%; }
+  .regolo ul { display: grid; grid-template-columns: repeat(6, 1fr); }
+  .regolo button { width: 100%; text-align: left; padding: .75rem 0; min-height: 2.75rem; font-size: var(--t-small); color: var(--muted); transition: color .3s; }
+  .regolo button[aria-current] { color: var(--ink); font-weight: 600; }
+  @media (hover: hover) { .regolo button:hover { color: var(--ink); } }
+
+  @media (max-width: 960px) { .passi { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 760px), (max-aspect-ratio: 1/1) {
+    :global(.mosso) .conta { top: calc(var(--nav) + 14.5svh); font-size: min(27vw, 17svh); }
+    :global(.mosso) .passi figure { right: 0; left: 0; margin-inline: auto; width: 100%; bottom: 32svh; height: 36svh; }
+    :global(.mosso) .info { left: var(--pad); right: var(--pad); width: auto; bottom: calc(5rem + 1svh); }
+    .info h3 { font-size: 1.875rem; }
+    .info .muted { margin: .25rem 0 0; }
+    .regolo .nome { font-size: .75rem; letter-spacing: -.01em; }
+    .regolo ul { grid-template-columns: .8fr .75fr .75fr 1.1fr 1.45fr 1fr; }
+  }
+  @media (min-width: 600px) and (max-aspect-ratio: 1/1) {
+    :global(.mosso) .passi figure { height: 47svh; bottom: 24svh; }
+    :global(.mosso) .conta { font-size: min(25vw, 15svh); }
+  }
+  @media (max-width: 520px) { .passi { grid-template-columns: 1fr; } }
+  /* Schermi bassi, come un telefono in orizzontale: tutto entra in una schermata */
+  @media (max-height: 540px) and (min-aspect-ratio: 1/1) {
+    :global(.mosso) .palco { min-height: 0; }
+    :global(.mosso) .scala h2 { top: calc(var(--nav) + .75rem); font-size: 1.125rem; }
+    :global(.mosso) .conta { top: calc(var(--nav) + 3rem); font-size: 25svh; }
+    :global(.mosso) .passi figure { left: auto; right: var(--pad); margin-inline: 0; width: 40vw; bottom: 16svh; height: 66svh; }
+    :global(.mosso) .info { left: max(var(--pad), calc((100vw - var(--max)) / 2 + var(--pad))); right: auto; width: 46vw; bottom: 3.75rem; }
+    .info h3 { font-size: 1.5rem; }
+    .info .muted { margin: .1rem 0 0; font-size: .9375rem; }
+    :global(.mosso) .regolo { padding-bottom: 0; }
+  }
+</style>

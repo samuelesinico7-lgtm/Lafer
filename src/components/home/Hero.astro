@@ -1,0 +1,98 @@
+---
+import Immagine from '../Immagine.astro';
+---
+<section class="hero" data-scena="hero" data-tema="chiaro" aria-label="Power inside power">
+  <div class="palco">
+    <div class="primo">
+      <div class="buio" data-buio></div>
+      <div class="quadro" data-quadro>
+        <div class="aperto" data-aperto><Immagine nome="hero-aperto" alt="" sizes="(max-width: 760px) 215vw, 106vw" /></div>
+        <div class="chiuso" data-chiuso><Immagine nome="hero-chiuso" alt="Quadro Power Center Lafer PW-Tech, dodici colonne chiuse" sizes="(max-width: 760px) 215vw, 106vw" prioritaria /></div>
+      </div>
+      <div class="nebbia" data-nebbia></div>
+      <div class="testo wrap" data-testo>
+        <h1 class="t-xxl"><span><i>Power</i></span> <span><i>inside</i></span> <span><i>power.</i></span></h1>
+        <p class="lead">Armadi per quadri elettrici da 250 a 6300&nbsp;A. Progettati e prodotti in provincia di Vicenza dal 1979.</p>
+        <div class="azioni">
+          <a class="btn" href="/prodotti/">Scopri i prodotti</a>
+          <a class="btn btn-linea" href="/azienda/">Conosci l'azienda</a>
+        </div>
+      </div>
+    </div>
+    <div class="rame su-nero" data-rame>
+      <div class="macro" data-macro><Immagine nome="rame-macro" alt="Collegamenti in rame all'interno di un quadro Lafer" sizes="100vw" /></div>
+      <p class="wrap frase t-l" data-frase>In ogni armadio elettrico solidità, efficienza, resistenza. Tutto per la gestione dell'energia e della potenza.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero { --fondo: #e4e8e6; position: relative; margin-top: calc(var(--nav) * -1); background: var(--fondo); }
+  .primo { position: relative; height: 100svh; min-height: 34rem; overflow: hidden; background: var(--fondo); }
+  .buio { position: absolute; inset: 0; background: #000; opacity: 0; }
+  .quadro { position: absolute; aspect-ratio: 2080 / 1610; --l: min(104vw, 158svh); width: var(--l); right: calc(var(--l) * -.045); top: calc(100svh - var(--l) * .565); will-change: transform; }
+  .quadro :global(picture), .quadro :global(img) { width: 100%; height: 100%; }
+  .aperto, .chiuso { position: absolute; inset: 0; }
+  .aperto { visibility: hidden; }
+  .nebbia { position: absolute; inset: 0; background: linear-gradient(90deg, var(--fondo) 30%, rgb(228 232 230 / .92) 40%, rgb(228 232 230 / 0) 64%); }
+  .testo { position: absolute; left: 0; right: 0; bottom: clamp(3rem, 11svh, 7rem); pointer-events: none; }
+  .testo > * { pointer-events: auto; }
+  h1 { font-size: clamp(3.5rem, min(11.4vw, 19svh), 11.5rem); font-stretch: 112%; margin-left: -.045em; }
+  h1 span { display: block; overflow: clip; overflow-clip-margin: .02em; padding-bottom: .16em; margin-bottom: -.16em; }
+  h1 i { display: block; font-style: normal; }
+  .lead { max-width: 29rem; margin: clamp(1.25rem, 3svh, 2rem) 0; }
+  .rame { position: relative; height: 100svh; overflow: hidden; }
+  .macro { position: absolute; inset: 0; }
+  .macro :global(picture), .macro :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .rame::after { content: ''; position: absolute; inset: 0; background: linear-gradient(15deg, rgb(0 0 0 / .88) 8%, rgb(0 0 0 / .42) 48%, rgb(0 0 0 / .12) 80%); }
+  .frase { position: absolute; z-index: 2; left: 0; right: 0; bottom: clamp(3rem, 12svh, 8rem); font-weight: 520; letter-spacing: -.022em; line-height: 1.06; }
+  .frase :global(*) { max-width: none; }
+  @media (min-width: 761px) { .frase { padding-right: 34%; } }
+
+  /* Ingresso: il titolo si allarga come una sbarra che cresce di sezione */
+  :global(.mosso) h1 i { animation: sali 1.25s var(--ease) both, allarga 1.7s .1s var(--ease) both; }
+  :global(.mosso) h1 span:nth-child(2) i { animation-delay: .09s, .19s; }
+  :global(.mosso) h1 span:nth-child(3) i { animation-delay: .18s, .28s; }
+  :global(.mosso) .lead { animation: affiora .9s .65s var(--ease) both; }
+  :global(.mosso) .azioni { animation: affiora .9s .8s var(--ease) both; }
+  :global(.mosso) .quadro { animation: arriva 1.7s var(--ease) both; }
+  @keyframes sali { from { transform: translateY(108%); } }
+  @keyframes allarga { from { font-stretch: 55%; } }
+  @keyframes affiora { from { opacity: 0; transform: translateY(1.25rem); } }
+  @keyframes arriva { from { translate: 9% 0; } }
+
+  /* Con le animazioni attive le due scene stanno sullo stesso palco, fissato allo schermo */
+  :global(.mosso) .hero { height: 440svh; background: #000; }
+  :global(.mosso) .palco { position: sticky; top: 0; height: 100svh; min-height: 34rem; overflow: hidden; }
+  :global(.mosso) .primo { height: 100%; }
+  :global(.mosso) .rame { position: absolute; inset: 0; height: 100%; visibility: hidden; background: transparent; }
+
+  @media (max-width: 760px), (max-aspect-ratio: 1/1) {
+    .quadro { --l: max(168vw, 84svh); right: calc(var(--l) * -.03); top: calc(100svh - var(--l) * .6); }
+    .nebbia { background: linear-gradient(180deg, var(--fondo) 40%, rgb(228 232 230 / 0) 58%); }
+    .testo { bottom: auto; top: calc(var(--nav) + 4.5svh); }
+    h1 { font-size: clamp(3.25rem, min(19vw, 11svh), 9rem); }
+    .lead { font-size: 1.0625rem; margin: 1rem 0; max-width: 21rem; }
+    .azioni { gap: .5rem; flex-wrap: nowrap; }
+    .btn { min-height: 2.75rem; padding: .5rem .85rem; gap: .55rem; font-size: .9375rem; }
+    .btn-linea { background: var(--fondo); }
+  }
+  @media (min-width: 600px) and (max-aspect-ratio: 1/1) {
+    .quadro { --l: 126vw; top: calc(100svh - var(--l) * .6); }
+    h1 { font-size: min(17vw, 10svh); }
+    .lead { max-width: 34rem; font-size: 1.1875rem; }
+    .nebbia { background: linear-gradient(180deg, var(--fondo) 44%, rgb(228 232 230 / 0) 60%); }
+  }
+  /* Schermi bassi, come un telefono in orizzontale: tutto entra in una schermata */
+  @media (max-height: 540px) and (min-aspect-ratio: 1/1) {
+    .primo, :global(.mosso) .palco { min-height: 0; }
+    .quadro { --l: min(104vw, 158svh); right: calc(var(--l) * -.045); top: calc(100svh - var(--l) * .565); }
+    .nebbia { background: linear-gradient(90deg, var(--fondo) 30%, rgb(228 232 230 / .92) 40%, rgb(228 232 230 / 0) 64%); }
+    .testo { top: auto; bottom: 1.25rem; }
+    h1 { font-size: 15svh; }
+    .lead { margin: .6rem 0 .8rem; font-size: 1rem; max-width: 23rem; }
+    .azioni { flex-wrap: nowrap; }
+    .btn { min-height: 2.75rem; padding: .5rem .85rem; font-size: .9375rem; }
+    .frase { bottom: 1.5rem; }
+  }
+</style>

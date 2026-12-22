@@ -1,0 +1,71 @@
+Options -Indexes
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
+AddDefaultCharset utf-8
+AddType image/avif .avif
+AddType image/webp .webp
+AddType font/woff2 .woff2
+AddType application/manifest+json .webmanifest
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+  <FilesMatch "\.(avif|webp|woff2)$">
+    Header set Cache-Control "public, max-age=31536000"
+  </FilesMatch>
+  Header set Cache-Control "no-cache" "expr=%{CONTENT_TYPE} =~ m#^text/html#"
+  <If "%{REQUEST_URI} =~ m#^/_astro/#">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </If>
+</IfModule>
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript text/javascript application/json image/svg+xml application/xml
+</IfModule>
+
+<Files "config.php">
+  Require all denied
+</Files>
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  # HTTPS e dominio unico
+  RewriteCond %{HTTP_HOST} ^lafer\.com$ [NC]
+  RewriteRule ^ https://www.lafer.com%{REQUEST_URI} [R=301,L]
+  RewriteCond %{HTTP_HOST} ^www\.lafer\.com$ [NC]
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+  RewriteRule ^ https://www.lafer.com%{REQUEST_URI} [R=301,L]
+
+  # Indirizzi del sito precedente
+  RewriteRule ^(en|es|fr)/?$ / [R=302,L]
+  RewriteRule ^(lafer-profilo-aziendale|perche-lafer|settori|sponsorizzazioni-lafer|archivio-news|ultime-news-lafer)/?$ /azienda/ [R=301,L]
+  RewriteRule ^fiere/ /azienda/#mondo [R=301,NE,L]
+  RewriteRule ^armadi-quadri-elettrici-lafer/?$ /prodotti/ [R=301,L]
+  RewriteRule ^cataloghi-pdf-lafer/?$ /documentazione/ [R=301,L]
+  RewriteRule ^qualita-lafer-group/?$ /certificazioni/ [R=301,L]
+  RewriteRule ^visita-la-nostra-azienda/?$ /contatti/?motivo=visita#modulo [R=301,NE,L]
+  RewriteRule ^(privacy-policy|informativa-privacy-per-i-candidati)/?$ /privacy/ [R=301,L]
+  RewriteRule ^configuratore-quadri-elettrici-fast-one/fast-one-(download|specifiche-tecniche)/?$ /fast-one/#download [R=301,NE,L]
+  RewriteRule ^configuratore-quadri-elettrici-fast-one/fast-one-tutorial/?$ /fast-one/#tutorial [R=301,NE,L]
+  RewriteRule ^configuratore-quadri-elettrici-fast-one/fast-one-assistenza-e-contatti/?$ /contatti/?motivo=fast-one#modulo [R=301,NE,L]
+  RewriteRule ^(configuratore-quadri-elettrici-fast-one|fast-one-aggiornamenti|fast-one-esempi-di-configurazione)/?$ /fast-one/ [R=301,L]
+  RewriteRule ^video-armadi-elettrici/?$ /fast-one/#tutorial [R=301,NE,L]
+  RewriteRule ^prodotti/lafer-express /prodotti/ [R=301,L]
+  RewriteRule ^(sistemi-sbarre-smart-energy|prodotti/nuova-barra-in-alluminio-fino-a-6300a|portfolio-articoli/smart-energy-.*)/?$ /prodotti/smart-energy/ [R=301,L]
+  RewriteRule ^portfolio-articoli/quick- /prodotti/quick/ [R=301,L]
+  RewriteRule ^portfolio-articoli/slim- /prodotti/slim/ [R=301,L]
+  RewriteRule ^portfolio-articoli/armadio-elettrico-modulare-630a /prodotti/easy/ [R=301,L]
+  RewriteRule ^portfolio-articoli/compact- /prodotti/compact/ [R=301,L]
+  RewriteRule ^portfolio-articoli/power-center-pw-tech /prodotti/pw-tech/ [R=301,L]
+  RewriteRule ^portfolio-articoli/armadi-fusibilati /prodotti/pw-green/ [R=301,L]
+  RewriteRule ^portfolio-articoli/automation- /prodotti/automation/ [R=301,L]
+  RewriteRule ^portfolio-articoli/laferack /prodotti/laferack/ [R=301,L]
+  RewriteRule ^portfolio-articoli/me-cub /prodotti/me-cub/ [R=301,L]
+  RewriteRule ^portfolio-articoli/mc-cub /prodotti/mc-cub/ [R=301,L]
+  RewriteRule ^portfolio-articoli/inox- /prodotti/inox/ [R=301,L]
+  RewriteRule ^pdf/instruction/Informativa_Privacy_(clienti|fornitori|candidati) /documenti/privacy/informativa-$1.pdf [R=301,L]
+  RewriteRule ^(pdf|wp-content)/.*\.pdf$ /documentazione/ [R=301,L]
+  RewriteRule ^portfolio-articoli/ /prodotti/ [R=301,L]
+</IfModule>

@@ -1,0 +1,551 @@
+[
+ {
+  "id": "catalogo-generale",
+  "titolo": "Catalogo generale",
+  "tipo": "Catalogo",
+  "gruppo": "Lafer Group",
+  "file": "/documenti/catalogo-generale.pdf",
+  "byte": 20407460,
+  "pagine": 71
+ },
+ {
+  "id": "company-profile",
+  "titolo": "Company profile",
+  "tipo": "Profilo",
+  "gruppo": "Lafer Group",
+  "file": "/documenti/company-profile.pdf",
+  "byte": 6407147,
+  "pagine": 12
+ },
+ {
+  "id": "quick-depliant",
+  "titolo": "Dépliant Quick",
+  "tipo": "Dépliant",
+  "gruppo": "quick",
+  "file": "/documenti/quick-depliant.pdf",
+  "byte": 2055973,
+  "pagine": 6
+ },
+ {
+  "id": "quick-catalogo-tecnico",
+  "titolo": "Catalogo tecnico Quick",
+  "tipo": "Catalogo tecnico",
+  "gruppo": "quick",
+  "file": "/documenti/quick-catalogo-tecnico.pdf",
+  "byte": 2266832,
+  "pagine": 32
+ },
+ {
+  "id": "quick-datasheet",
+  "titolo": "Datasheet Quick",
+  "tipo": "Datasheet",
+  "gruppo": "quick",
+  "file": "/documenti/quick-datasheet.pdf",
+  "byte": 78442,
+  "pagine": 1
+ },
+ {
+  "id": "slim-depliant",
+  "titolo": "Dépliant Slim",
+  "tipo": "Dépliant",
+  "gruppo": "slim",
+  "file": "/documenti/slim-depliant.pdf",
+  "byte": 2127353,
+  "pagine": 6
+ },
+ {
+  "id": "slim-catalogo-tecnico",
+  "titolo": "Catalogo tecnico Slim",
+  "tipo": "Catalogo tecnico",
+  "gruppo": "slim",
+  "file": "/documenti/slim-catalogo-tecnico.pdf",
+  "byte": 2179666,
+  "pagine": 24
+ },
+ {
+  "id": "slim-datasheet",
+  "titolo": "Datasheet Slim",
+  "tipo": "Datasheet",
+  "gruppo": "slim",
+  "file": "/documenti/slim-datasheet.pdf",
+  "byte": 87454,
+  "pagine": 1
+ },
+ {
+  "id": "easy-depliant",
+  "titolo": "Dépliant Easy 630",
+  "tipo": "Dépliant",
+  "gruppo": "easy",
+  "file": "/documenti/easy-depliant.pdf",
+  "byte": 2267092,
+  "pagine": 6
+ },
+ {
+  "id": "easy-catalogo-tecnico",
+  "titolo": "Catalogo tecnico Easy 630",
+  "tipo": "Catalogo tecnico",
+  "gruppo": "easy",
+  "file": "/documenti/easy-catalogo-tecnico.pdf",
+  "byte": 3085694,
+  "pagine": 17
+ },
+ {
+  "id": "easy-datasheet",
+  "titolo": "Datasheet Easy 630",
+  "tipo": "Datasheet",
+  "gruppo": "easy",
+  "file": "/documenti/easy-datasheet.pdf",
+  "byte": 94355,
+  "pagine": 1
+ },
+ {
+  "id": "compact-depliant",
+  "titolo": "Dépliant Compact",
+  "tipo": "Dépliant",
+  "gruppo": "compact",
+  "file": "/documenti/compact-depliant.pdf",
+  "byte": 2060560,
+  "pagine": 6
+ },
+ {
+  "id": "compact-pro-depliant",
+  "titolo": "Dépliant Compact Pro",
+  "tipo": "Dépliant",
+  "gruppo": "compact",
+  "file": "/documenti/compact-pro-depliant.pdf",
+  "byte": 1095371,
+  "pagine": 5
+ },
+ {
+  "id": "compact-catalogo-tecnico",
+  "titolo": "Catalogo tecnico Compact",
+  "tipo": "Catalogo tecnico",
+  "gruppo": "compact",
+  "file": "/documenti/compact-catalogo-tecnico.pdf",
+  "byte": 5253102,
+  "pagine": 27
+ },
+ {
+  "id": "compact-datasheet",
+  "titolo": "Datasheet Compact",
+  "tipo": "Datasheet",
+  "gruppo": "compact",
+  "file": "/documenti/compact-datasheet.pdf",
+  "byte": 102568,
+  "pagine": 1
+ },
+ {
+  "id": "pw-tech-depliant",
+  "titolo": "Dépliant PW-Tech",
+  "tipo": "Dépliant",
+  "gruppo": "pw-tech",
+  "file": "/documenti/pw-tech-depliant.pdf",
+  "byte": 1471815,
+  "pagine": 6
+ },
+ {
+  "id": "pw-tech-datasheet",
+  "titolo": "Datasheet PW-Tech",
+  "tipo": "Datasheet",
+  "gruppo": "pw-tech",
+  "file": "/documenti/pw-tech-datasheet.pdf",
+  "byte": 118545,
+  "pagine": 1
+ },
+ {
+  "id": "pw-tech-modulo-costruzione",
+  "titolo": "Modulo di costruzione PW-Tech",
+  "tipo": "Modulo",
+  "gruppo": "pw-tech",
+  "file": "/documenti/pw-tech-modulo-costruzione.pdf",
+  "byte": 660563,
+  "pagine": 1
+ },
+ {
+  "id": "pw-green-depliant",
+  "titolo": "Dépliant PW-Green",
+  "tipo": "Dépliant",
+  "gruppo": "pw-green",
+  "file": "/documenti/pw-green-depliant.pdf",
+  "byte": 1041508,
+  "pagine": 5
+ },
+ {
+  "id": "pw-green-datasheet",
+  "titolo": "Datasheet PW-Green",
+  "tipo": "Datasheet",
+  "gruppo": "pw-green",
+  "file": "/documenti/pw-green-datasheet.pdf",
+  "byte": 1013428,
+  "pagine": 1
+ },
+ {
+  "id": "pw-green-modulo-costruzione",
+  "titolo": "Modulo di costruzione PW-Green",
+  "tipo": "Modulo",
+  "gruppo": "pw-green",
+  "file": "/documenti/pw-green-modulo-costruzione.pdf",
+  "byte": 495006,
+  "pagine": 1
+ },
+ {
+  "id": "automation-depliant",
+  "titolo": "Dépliant Automation",
+  "tipo": "Dépliant",
+  "gruppo": "automation",
+  "file": "/documenti/automation-depliant.pdf",
+  "byte": 2280408,
+  "pagine": 7
+ },
+ {
+  "id": "automation-catalogo-tecnico",
+  "titolo": "Catalogo tecnico Automation",
+  "tipo": "Catalogo tecnico",
+  "gruppo": "automation",
+  "file": "/documenti/automation-catalogo-tecnico.pdf",
+  "byte": 3645093,
+  "pagine": 52
+ },
+ {
+  "id": "automation-datasheet",
+  "titolo": "Datasheet Automation standard",
+  "tipo": "Datasheet",
+  "gruppo": "automation",
+  "file": "/documenti/automation-datasheet.pdf",
+  "byte": 114197,
+  "pagine": 1
+ },
+ {
+  "id": "automation-attic-power-datasheet",
+  "titolo": "Datasheet Automation Attic Power",
+  "tipo": "Datasheet",
+  "gruppo": "automation",
+  "file": "/documenti/automation-attic-power-datasheet.pdf",
+  "byte": 114294,
+  "pagine": 1
+ },
+ {
+  "id": "laferack-depliant",
+  "titolo": "Dépliant Lafer@ck",
+  "tipo": "Dépliant",
+  "gruppo": "laferack",
+  "file": "/documenti/laferack-depliant.pdf",
+  "byte": 2196574,
+  "pagine": 6
+ },
+ {
+  "id": "laferack-catalogo-tecnico",
+  "titolo": "Catalogo tecnico Lafer@ck",
+  "tipo": "Catalogo tecnico",
+  "gruppo": "laferack",
+  "file": "/documenti/laferack-catalogo-tecnico.pdf",
+  "byte": 2868001,
+  "pagine": 32
+ },
+ {
+  "id": "laferack-datasheet",
+  "titolo": "Datasheet Lafer@ck",
+  "tipo": "Datasheet",
+  "gruppo": "laferack",
+  "file": "/documenti/laferack-datasheet.pdf",
+  "byte": 95416,
+  "pagine": 1
+ },
+ {
+  "id": "me-cub-depliant",
+  "titolo": "Dépliant ME-Cub",
+  "tipo": "Dépliant",
+  "gruppo": "me-cub",
+  "file": "/documenti/me-cub-depliant.pdf",
+  "byte": 5371487,
+  "pagine": 11
+ },
+ {
+  "id": "me-cub-datasheet",
+  "titolo": "Datasheet ME-Cub 2.0",
+  "tipo": "Datasheet",
+  "gruppo": "me-cub",
+  "file": "/documenti/me-cub-datasheet.pdf",
+  "byte": 94871,
+  "pagine": 1
+ },
+ {
+  "id": "me-cub-modulo-costruzione",
+  "titolo": "Modulo di costruzione ME-Cub 2.0",
+  "tipo": "Modulo",
+  "gruppo": "me-cub",
+  "file": "/documenti/me-cub-modulo-costruzione.pdf",
+  "byte": 665602,
+  "pagine": 1
+ },
+ {
+  "id": "mc-cub-depliant",
+  "titolo": "Dépliant MC-Cub",
+  "tipo": "Dépliant",
+  "gruppo": "mc-cub",
+  "file": "/documenti/mc-cub-depliant.pdf",
+  "byte": 2512719,
+  "pagine": 6
+ },
+ {
+  "id": "mc-cub-datasheet",
+  "titolo": "Datasheet MC-Cub",
+  "tipo": "Datasheet",
+  "gruppo": "mc-cub",
+  "file": "/documenti/mc-cub-datasheet.pdf",
+  "byte": 93840,
+  "pagine": 1
+ },
+ {
+  "id": "mc-cub-modulo-costruzione",
+  "titolo": "Modulo di costruzione MC-Cub",
+  "tipo": "Modulo",
+  "gruppo": "mc-cub",
+  "file": "/documenti/mc-cub-modulo-costruzione.pdf",
+  "byte": 597689,
+  "pagine": 1
+ },
+ {
+  "id": "smart-energy-basic-depliant",
+  "titolo": "Dépliant Smart-Energy Basic",
+  "tipo": "Dépliant",
+  "gruppo": "smart-energy",
+  "file": "/documenti/smart-energy-basic-depliant.pdf",
+  "byte": 1524465,
+  "pagine": 5
+ },
+ {
+  "id": "smart-energy-plus-depliant",
+  "titolo": "Dépliant Smart-Energy Plus e Alubar",
+  "tipo": "Dépliant",
+  "gruppo": "smart-energy",
+  "file": "/documenti/smart-energy-plus-depliant.pdf",
+  "byte": 2616709,
+  "pagine": 6
+ },
+ {
+  "id": "smart-energy-copper-depliant",
+  "titolo": "Dépliant Smart-Energy Copper",
+  "tipo": "Dépliant",
+  "gruppo": "smart-energy",
+  "file": "/documenti/smart-energy-copper-depliant.pdf",
+  "byte": 2835920,
+  "pagine": 6
+ },
+ {
+  "id": "istruzioni-kse",
+  "titolo": "Istruzioni KSE",
+  "tipo": "Istruzioni",
+  "gruppo": "smart-energy",
+  "file": "/documenti/istruzioni-kse.pdf",
+  "byte": 1544848,
+  "pagine": 4
+ },
+ {
+  "id": "inox-depliant",
+  "titolo": "Dépliant Inox",
+  "tipo": "Dépliant",
+  "gruppo": "inox",
+  "file": "/documenti/inox-depliant.pdf",
+  "byte": 1715077,
+  "pagine": 4
+ },
+ {
+  "id": "istruzioni-modulardin",
+  "titolo": "Istruzioni ModularDIN™",
+  "tipo": "Istruzioni",
+  "gruppo": "Accessori interni",
+  "file": "/documenti/istruzioni-modulardin.pdf",
+  "byte": 4564255,
+  "pagine": 6
+ },
+ {
+  "id": "istruzioni-dcv",
+  "titolo": "Istruzioni DCV",
+  "tipo": "Istruzioni",
+  "gruppo": "Accessori interni",
+  "file": "/documenti/istruzioni-dcv.pdf",
+  "byte": 1238566,
+  "pagine": 4
+ },
+ {
+  "id": "istruzioni-cpv",
+  "titolo": "Istruzioni CPV",
+  "tipo": "Istruzioni",
+  "gruppo": "Accessori interni",
+  "file": "/documenti/istruzioni-cpv.pdf",
+  "byte": 507464,
+  "pagine": 2
+ },
+ {
+  "id": "istruzioni-spl-55",
+  "titolo": "Istruzioni SPL/55",
+  "tipo": "Istruzioni",
+  "gruppo": "Accessori interni",
+  "file": "/documenti/istruzioni-spl-55.pdf",
+  "byte": 430063,
+  "pagine": 2
+ },
+ {
+  "id": "istruzioni-interruttori-scatolati",
+  "titolo": "Interruttori scatolati",
+  "tipo": "Istruzioni",
+  "gruppo": "Accessori interni",
+  "file": "/documenti/istruzioni-interruttori-scatolati.pdf",
+  "byte": 1352653,
+  "pagine": 4
+ },
+ {
+  "id": "istruzioni-blocco-porta",
+  "titolo": "Blocco porta",
+  "tipo": "Istruzioni",
+  "gruppo": "Accessori interni",
+  "file": "/documenti/istruzioni-blocco-porta.pdf",
+  "byte": 1169920,
+  "pagine": 4
+ },
+ {
+  "id": "istruzioni-piedini-m12",
+  "titolo": "Piedini regolabili M12",
+  "tipo": "Istruzioni",
+  "gruppo": "Accessori interni",
+  "file": "/documenti/istruzioni-piedini-m12.pdf",
+  "byte": 1085214,
+  "pagine": 4
+ },
+ {
+  "id": "istruzioni-piedini-m16",
+  "titolo": "Piedini regolabili M16",
+  "tipo": "Istruzioni",
+  "gruppo": "Accessori interni",
+  "file": "/documenti/istruzioni-piedini-m16.pdf",
+  "byte": 600098,
+  "pagine": 4
+ },
+ {
+  "id": "istruzioni-piastra-giunzione",
+  "titolo": "Piastra di giunzione",
+  "tipo": "Istruzioni",
+  "gruppo": "Accessori interni",
+  "file": "/documenti/istruzioni-piastra-giunzione.pdf",
+  "byte": 511564,
+  "pagine": 2
+ },
+ {
+  "id": "istruzioni-irrigidimenti-ir-pi",
+  "titolo": "Irrigidimenti IR/PI",
+  "tipo": "Istruzioni",
+  "gruppo": "Cablaggio",
+  "file": "/documenti/istruzioni-irrigidimenti-ir-pi.pdf",
+  "byte": 292761,
+  "pagine": 2
+ },
+ {
+  "id": "istruzioni-supporti-mrb-mc",
+  "titolo": "Supporti MRB/MC",
+  "tipo": "Istruzioni",
+  "gruppo": "Cablaggio",
+  "file": "/documenti/istruzioni-supporti-mrb-mc.pdf",
+  "byte": 562347,
+  "pagine": 2
+ },
+ {
+  "id": "istruzioni-segregazioni-cassetti",
+  "titolo": "Segregazioni cassetti",
+  "tipo": "Istruzioni",
+  "gruppo": "Cablaggio",
+  "file": "/documenti/istruzioni-segregazioni-cassetti.pdf",
+  "byte": 551359,
+  "pagine": 2
+ },
+ {
+  "id": "istruzioni-bcm8",
+  "titolo": "Istruzioni BCM8",
+  "tipo": "Istruzioni",
+  "gruppo": "Cablaggio",
+  "file": "/documenti/istruzioni-bcm8.pdf",
+  "byte": 449758,
+  "pagine": 1
+ },
+ {
+  "id": "istruzioni-trecce-poli-posteriori",
+  "titolo": "Trecce, allacciamenti poli posteriori",
+  "tipo": "Istruzioni",
+  "gruppo": "Cablaggio",
+  "file": "/documenti/istruzioni-trecce-poli-posteriori.pdf",
+  "byte": 628902,
+  "pagine": 2
+ },
+ {
+  "id": "istruzioni-cavallotto-trecce",
+  "titolo": "Cavallotto per pettinatura trecce",
+  "tipo": "Istruzioni",
+  "gruppo": "Cablaggio",
+  "file": "/documenti/istruzioni-cavallotto-trecce.pdf",
+  "byte": 1117447,
+  "pagine": 2
+ },
+ {
+  "id": "istruzioni-isolatori",
+  "titolo": "Istruzioni isolatori",
+  "tipo": "Istruzioni",
+  "gruppo": "Cablaggio",
+  "file": "/documenti/istruzioni-isolatori.pdf",
+  "byte": 986394,
+  "pagine": 4
+ },
+ {
+  "id": "istruzioni-micro-switch",
+  "titolo": "Istruzioni micro switch",
+  "tipo": "Istruzioni",
+  "gruppo": "Cablaggio",
+  "file": "/documenti/istruzioni-micro-switch.pdf",
+  "byte": 655685,
+  "pagine": 3
+ },
+ {
+  "id": "istruzioni-giunzioni-verticali-orizzontali",
+  "titolo": "Giunzioni profili verticali e orizzontali",
+  "tipo": "Istruzioni",
+  "gruppo": "Cablaggio",
+  "file": "/documenti/istruzioni-giunzioni-verticali-orizzontali.pdf",
+  "byte": 726328,
+  "pagine": 3
+ },
+ {
+  "id": "istruzioni-giunzioni-orizzontali",
+  "titolo": "Giunzioni profili orizzontali",
+  "tipo": "Istruzioni",
+  "gruppo": "Cablaggio",
+  "file": "/documenti/istruzioni-giunzioni-orizzontali.pdf",
+  "byte": 772272,
+  "pagine": 3
+ },
+ {
+  "id": "manuale-codoli-smontati-630",
+  "titolo": "Codoli smontati fino a 630 A",
+  "tipo": "Manuale",
+  "gruppo": "Manuali",
+  "file": "/documenti/manuale-codoli-smontati-630.pdf",
+  "byte": 6139608,
+  "pagine": 20
+ },
+ {
+  "id": "manuale-sollevamento-trasporto",
+  "titolo": "Sollevamento e trasporto",
+  "tipo": "Manuale",
+  "gruppo": "Manuali",
+  "file": "/documenti/manuale-sollevamento-trasporto.pdf",
+  "byte": 1470334,
+  "pagine": 6
+ },
+ {
+  "id": "guida-al-ritocco",
+  "titolo": "Guida al ritocco",
+  "tipo": "Manuale",
+  "gruppo": "Manuali",
+  "file": "/documenti/guida-al-ritocco.pdf",
+  "byte": 1051934,
+  "pagine": 2
+ }
+]

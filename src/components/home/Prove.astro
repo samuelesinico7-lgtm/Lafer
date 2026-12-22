@@ -1,0 +1,37 @@
+---
+const righe = [
+  { conta: 150, v: '150', u: 'kA', t: 'per un secondo di corto circuito, a 6300\u00a0A', s: 'PW-Tech', n: 'A6018747' },
+  { conta: 100, v: '100', u: 'kA', t: "in condizioni d'arco interno, per 300 millisecondi", s: 'PW-Tech', n: 'B5014994' },
+  { conta: 1, v: '1', u: 'g', t: 'di accelerazione al test sismico', s: 'Compact e PW-Tech', n: 'B3020327' },
+  { conta: 10, v: '10', u: 'IK', pre: true, t: 'di resistenza agli urti meccanici', s: 'PW-Tech', n: 'EPT16AVM033854359' },
+];
+---
+<section class="su-lamiera sez prove" aria-labelledby="prove-t">
+  <div class="wrap">
+    <div class="testa">
+      <h2 id="prove-t" class="t-xl" data-titolo>Sulla qualità non si scherza.</h2>
+      <div data-sale><p class="lead">Sistema di produzione certificato UNI EN ISO 9001. Armadi e sistemi sbarre provati presso CESI, IPH Berlino ed Eurofins.</p><a class="link" href="/certificazioni/">Vedi tutte le prove</a></div>
+    </div>
+    <ul>
+      {righe.map((r) => (
+        <li>
+          <hr data-linea />
+          <p class="cifra">{r.pre && <i>{r.u}</i>}<span data-conta={r.conta} data-w="112">{r.v}</span>{!r.pre && <i>{r.u}</i>}</p>
+          <p class="t-s">{r.t}</p>
+          <p class="small muted">{r.s}<br />Prova n. {r.n}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+<style>
+  .testa { display: grid; grid-template-columns: 7fr 4fr; gap: 2rem 8%; align-items: end; margin-bottom: clamp(3rem, 7vw, 7rem); }
+  li { position: relative; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 4fr) minmax(0, 2.4fr); gap: 1rem 2rem; align-items: end; padding-block: clamp(1.25rem, 2.4vw, 2.25rem); }
+  hr { position: absolute; top: 0; left: 0; right: 0; border: 0; height: 1px; background: var(--ink); }
+  .cifra { font-size: clamp(4rem, 10.5vw, 10.5rem); font-weight: 580; line-height: .8; letter-spacing: -.045em; white-space: nowrap; font-stretch: 112%; }
+  .cifra i { font-style: normal; font-size: .36em; font-weight: 520; letter-spacing: -.01em; margin-inline: .12em; font-stretch: 100%; }
+  .cifra i:first-child { margin-left: 0; }
+  .t-s { max-width: 22rem; }
+  .small { text-align: right; overflow-wrap: anywhere; }
+  @media (max-width: 760px) { .testa { grid-template-columns: 1fr; } li { grid-template-columns: 1fr; } .small { text-align: left; } }
+</style>

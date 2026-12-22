@@ -1,0 +1,75 @@
+---
+import Base from '../layouts/Base.astro';
+import Immagine from '../components/Immagine.astro';
+import Video from '../components/Video.astro';
+import Invito from '../components/Invito.astro';
+import { azienda } from '../data/azienda';
+import type { VideoId } from '../data/video';
+const gruppi = [
+  { t: 'Disegna', x: 'Fronte quadro, giro barre e pianta della struttura.', v: ['Apparecchiature di tutte le marche: ABB, Schneider, Siemens, BTicino e altre', 'Il pannello giusto si carica da solo per ogni interruttore', 'Ampia libreria di strumentazioni, lampade e accessori', 'Inserimento e sostituzione degli elementi costruttivi'] },
+  { t: 'Calcola', x: 'Le verifiche si fanno mentre progetti.', v: ['Dimensioni degli isolatori e sezione delle barre, in base alle caratteristiche elettriche', "Sovratemperatura all'interno del quadro secondo norma 61439-1", 'Eliminazione automatica degli errori di progettazione'] },
+  { t: 'Consegna', x: "Dal disegno all'offerta, senza riscrivere nulla.", v: ['Lista dei componenti impiegati e invio del progetto a Lafer via e-mail', 'Quotazione e preventivo di spesa aggiornato', 'Esportazione in DWG e PDF, con il tuo logo o la tua intestazione', 'Ordine dei prodotti in pronta consegna'] },
+];
+const schermi = [['fast-one-quick', 'Quick'], ['fast-one-slim', 'Slim'], ['fast-one-compact', 'Compact'], ['fast-one-automation', 'Automation'], ['fast-one-mecub', 'ME-Cub'], ['fast-one-pwtech', 'PW-Tech']];
+const tutorial: VideoId[] = ['installazione', 'funzioni', 'quick', 'slim', 'easy250', 'easy400', 'compact', 'mecub', 'pwtech', 'pwtechSmart', 'pmcc'];
+const json = [{ '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'Fast-One', applicationCategory: 'DesignApplication', operatingSystem: 'Windows 10, Windows 11', offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' }, inLanguage: ['it', 'en', 'es', 'de', 'fr'], downloadUrl: azienda.fastOne.download, publisher: { '@id': 'https://www.lafer.com/#organizzazione' } }];
+---
+<Base titolo="Fast-One | Il configuratore gratuito di quadri elettrici" descrizione="Disegna il fronte quadro con apparecchiature di tutte le marche, calcola la sovratemperatura e ottieni lista componenti e preventivo. Gratuito per Windows, in cinque lingue." og="/og/fast-one.jpg" json={json}>
+  <section class="testa" data-scena="laptop" data-apre>
+    <div class="wrap"><h1 data-nome-f>Fast-One</h1>
+      <div class="sotto-t"><p class="t-m">Immagina il quadro. Con <span style="white-space:nowrap">Fast-One</span> lo realizzi.</p><div class="azioni"><a class="btn btn-giallo" href="#download">Scarica gratis</a><a class="btn btn-linea" href="#funzioni">Cosa sa fare</a></div></div></div>
+    <figure data-pc><Immagine nome="fast-one-laptop" alt="Fast-One su un portatile: fronte quadro di un Power Center con sbarre e interruttori" sizes="(max-width: 760px) 118vw, 84vw" prioritaria /></figure>
+  </section>
+
+  <section class="sez dice"><div class="wrap"><p class="t-l" data-parole>Il primo configuratore universale di quadri elettrici. Studiato e sviluppato con voi e per voi, dal 2002.</p></div></section>
+
+  <section id="funzioni" class="su-lamiera sez fun" aria-labelledby="fun-t">
+    <div class="wrap">
+      <h2 id="fun-t" class="t-xl" data-titolo>Dal primo interruttore al preventivo.</h2>
+      <div class="col">{gruppi.map((g) => <article data-sale><h3 class="t-l">{g.t}</h3><p class="lead">{g.x}</p><ul>{g.v.map((x) => <li>{x}</li>)}</ul></article>)}</div>
+    </div>
+  </section>
+
+  <section class="sez serie" data-scena="schermi" aria-labelledby="ser-t">
+    <div class="wrap">
+      <div class="t"><h2 id="ser-t" class="t-xl" data-titolo>Ogni serie, un solo programma.</h2>
+        <div role="tablist" aria-label="Serie">{schermi.map(([id, n], i) => <button role="tab" id={`tab-${id}`} aria-controls={`pan-${id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>{n}</button>)}</div></div>
+      <div class="vetrina">{schermi.map(([id, n], i) => <div role="tabpanel" id={`pan-${id}`} aria-labelledby={`tab-${id}`} class:list={{ on: i === 0 }}><Immagine nome={id} alt={`Fast-One con un progetto ${n}`} sizes="(max-width: 760px) 100vw, 60rem" /></div>)}</div>
+    </div>
+  </section>
+
+  <section class="su-nero sez exp" data-scura>
+    <div class="wrap griglia"><h2 class="t-xl" data-titolo>Express, dal disegno al kit.</h2><div><p class="lead muted" data-sale>Dal menu principale si passa alla modalità Express: configuri Quick, Slim, Easy e Compact smontati, con istruzioni di montaggio e tempi di consegna ridotti.</p><a class="link" href="/prodotti/" data-sale>Vedi gli armadi</a></div></div>
+  </section>
+
+  <section id="tutorial" class="sez tut" aria-labelledby="tut-t">
+    <div class="wrap"><h2 id="tut-t" class="t-xl" data-titolo>Impara guardando.</h2><ul data-entra>{tutorial.map((v) => <li><Video v={v} /></li>)}</ul></div>
+  </section>
+
+  <section id="download" class="su-giallo sez dl" aria-labelledby="dl-t">
+    <div class="wrap griglia">
+      <div class="a"><h2 id="dl-t" class="t-xxl" data-titolo>Scarica, installa, disegna.</h2>
+        <div class="azioni" data-sale><a class="btn" href={azienda.fastOne.download} rel="noopener">Scarica Fast-One</a><a class="btn btn-linea" href="/contatti/?motivo=fast-one#modulo">Chiedi assistenza</a></div>
+        <p class="small" data-sale>File SetupLFO.zip dal server ufficiale Lafer. Per l'attivazione segui il video «Prima installazione e attivazione».</p></div>
+      <dl data-sale><div><dt>Sistema operativo</dt><dd>Windows 10 o 11</dd></div><div><dt>Spazio su disco</dt><dd>2&nbsp;GB</dd></div><div><dt>Memoria</dt><dd>Almeno 4&nbsp;GB</dd></div><div><dt>Processore</dt><dd>1&nbsp;GHz o superiore</dd></div><div><dt>Scheda video</dt><dd>Qualsiasi</dd></div><div><dt>Lingue</dt><dd>Italiano, inglese, spagnolo, tedesco, francese</dd></div><div><dt>Assistenza</dt><dd><a href={azienda.telefono.href}>{azienda.telefono.testo}</a></dd></div></dl>
+    </div>
+  </section>
+</Base>
+<style>
+  .testa { background: linear-gradient(var(--ral), var(--lamiera) 55%, #fff); overflow: hidden; padding-top: clamp(1.5rem, 4vw, 3rem); }
+  h1 { font-size: min(20.5vw, 24rem); font-stretch: 116%; font-weight: 600; letter-spacing: -.05em; line-height: .84; margin-left: -.05em; white-space: nowrap; }
+  :global(.mosso) h1 { animation: largo 1.7s var(--ease) both; } @keyframes largo { from { font-stretch: 50%; opacity: 0; } 25% { opacity: 1; } }
+  .sotto-t { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 1.5rem 3rem; margin-top: clamp(1.25rem, 3vw, 2.5rem); } .sotto-t p { max-width: 15em; }
+  .testa figure { width: min(84vw, 150svh); margin: clamp(1.5rem, 3vw, 3rem) auto 0; }
+  .dice p { max-width: 19em; font-weight: 520; line-height: 1.08; }
+  .fun h2 { max-width: 9em; margin-bottom: clamp(2.5rem, 6vw, 6rem); } .col { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3rem var(--gap); } article { border-top: 3px solid var(--ink); padding-top: 1.25rem; } article .lead { margin: .5rem 0 1.5rem; min-height: 3em; max-width: 20rem; } article li { padding: .75rem 0; border-top: 1px solid var(--linea); line-height: 1.4; }
+  .serie .t { display: grid; gap: 2rem; } .serie h2 { max-width: 9em; } [role=tablist] { display: flex; overflow-x: auto; scrollbar-width: none; gap: 2px; background: #1b1e1d; padding: 2px; border-radius: var(--r); width: fit-content; max-width: 100%; }
+  [role=tab] { background: #f7f9f8; min-height: 2.75rem; padding: 0 1.25rem; font-weight: 500; white-space: nowrap; transition: background-color .25s; } [role=tab][aria-selected=true] { background: var(--giallo); } [role=tab]:first-child { border-radius: 6px 0 0 6px; } [role=tab]:last-child { border-radius: 0 6px 6px 0; } [role=tab]:focus-visible { outline: 3px solid var(--ink); outline-offset: -5px; }
+  .vetrina { display: grid; margin-top: clamp(1.5rem, 4vw, 3.5rem); background: linear-gradient(#fff, var(--lamiera)); } [role=tabpanel] { grid-area: 1 / 1; visibility: hidden; opacity: 0; transition: opacity .45s, visibility 0s .45s; padding: clamp(1rem, 4vw, 4rem) clamp(0rem, 4vw, 4rem); } [role=tabpanel].on { visibility: visible; opacity: 1; transition: opacity .45s; } [role=tabpanel] :global(img) { width: min(100%, 60rem); aspect-ratio: 1000 / 823; object-fit: contain; margin-inline: auto; mix-blend-mode: multiply; }
+  .exp h2 { grid-column: 1 / 8; } .exp .griglia > div { grid-column: 8 / 13; align-self: end; } .exp .link { margin-top: 1rem; }
+  .tut ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.75rem var(--gap); margin-top: clamp(2rem, 5vw, 4.5rem); } .tut li:first-child { grid-column: span 2; grid-row: span 2; }
+  .dl .a { grid-column: 1 / 9; } .dl h2 { font-size: clamp(3rem, 8.4vw, 8.75rem); margin-bottom: 2.5rem; } .dl .small { margin-top: 1.25rem; max-width: 30rem; } .dl dl { grid-column: 9 / 13; align-self: end; } .dl dl div { display: grid; grid-template-columns: 9rem 1fr; gap: 1rem; padding: .8rem 0; border-top: 1px solid rgb(0 0 0 / .3); } .dl dt { font-size: var(--t-small); } .dl dd { margin: 0; font-weight: 560; line-height: 1.35; }
+  @media (max-width: 1000px) { .dl .a, .dl dl { grid-column: 1 / -1; } .dl dl { margin-top: 2.5rem; } }
+  @media (max-width: 860px) { .testa figure { width: 122vw; margin-left: -11vw; } .col { grid-template-columns: 1fr; } article .lead { min-height: 0; } .exp h2, .exp .griglia > div { grid-column: 1 / -1; } .exp .griglia > div { margin-top: 1.5rem; } .tut ul { grid-template-columns: 1fr 1fr; gap: 1.75rem var(--gap); } .serie .t { gap: 1.5rem; } }
+  @media (max-width: 480px) { .tut ul { grid-template-columns: 1fr; } .tut li:first-child { grid-column: auto; } }
+</style>

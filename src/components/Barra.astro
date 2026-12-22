@@ -1,0 +1,227 @@
+---
+import Logo from './Logo.astro';
+import Immagine from './Immagine.astro';
+import { menu, mega } from '../data/nav';
+import { perSlug } from '../data/prodotti';
+import { azienda } from '../data/azienda';
+const path = Astro.url.pathname;
+const attiva = (h: string) => path === h || (h !== '/' && path.startsWith(h));
+const anteprime = [...mega.flatMap((d) => d.prodotti), perSlug.inox];
+---
+<header class="barra" data-barra>
+  <div class="riga">
+    <a class="logo" href="/" aria-label="Lafer Group, pagina iniziale"><Logo /></a>
+
+    <nav class="nav" aria-label="Principale">
+      <ul>
+        {menu.map((m) => (
+          <li data-voce={m.voci || m.tipo ? m.id : undefined}>
+            <a href={m.href} aria-current={path === m.href ? 'page' : undefined} class:list={{ attiva: attiva(m.href) }}>{m.nome}</a>
+            {(m.voci || m.tipo) && (
+              <button class="apri" type="button" aria-expanded="false" aria-controls={`pan-${m.id}`}>
+                <span class="sr">Apri il menu {m.nome}</span>
+                <svg width="10" height="6" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" /></svg>
+              </button>
+            )}
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <a class="btn btn-giallo contatto" href="/contatti/">Contatti</a>
+    <button class="hamb" type="button" aria-expanded="false" aria-controls="menu-mobile" data-hamb>
+      <span class="sr">Menu</span><i></i><i></i>
+    </button>
+  </div>
+
+  <div class="tendina" data-tendina>
+    {menu.filter((m) => m.voci).map((m) => (
+      <div class="pan semplice" id={`pan-${m.id}`} data-pan={m.id} inert>
+        <ul class="voci">
+          {m.voci!.map((v) => <li><a href={v.href}>{v.nome}</a></li>)}
+        </ul>
+        <a class="quadro" href={m.href} tabindex="-1" aria-hidden="true">
+          <Immagine nome={m.img!} alt="" sizes="28rem" max={1200} imgClass={m.id === 'fast-one' ? 'contieni' : ''} />
+        </a>
+        <p class="t-s frase">{m.frase}</p>
+      </div>
+    ))}
+
+    <div class="pan mega" id="pan-prodotti" data-pan="prodotti" inert>
+      <div class="divisioni">
+        {mega.map((d) => (
+          <section>
+            <h2>{d.nome}</h2>
+            <ul>
+              {d.prodotti.map((p) => (
+                <li><a href={`/prodotti/${p.slug}/`} data-anteprima={p.slug}><b>{p.nome}</b><span class="num">{p.ampere ? `${p.ampere} A` : 'Server e LAN'}</span></a></li>
+              ))}
+            </ul>
+          </section>
+        ))}
+        <div class="piedino">
+          <a class="link" href="/prodotti/" data-anteprima="pw-tech">Tutti i prodotti</a>
+          <a class="link" href="/prodotti/inox/" data-anteprima="inox">Versioni inox</a>
+          <a class="link" href="/documentazione/">Cataloghi e datasheet</a>
+        </div>
+      </div>
+      <div class="scena" aria-hidden="true">
+        {anteprime.map((p) => (
+          <figure data-foto={p.slug} class:list={{ on: p.slug === 'pw-tech', piena: p.slug === 'smart-energy' }}>
+            <Immagine nome={p.img} alt="" sizes="24rem" max={1200} />
+            <figcaption>{p.sintesi}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </div>
+</header>
+<div class="velo" data-velo></div>
+
+<div class="mobile" id="menu-mobile" data-mobile inert role="dialog" aria-modal="true" aria-label="Menu">
+  <div class="binario" data-binario>
+    <div class="faccia" data-faccia="radice">
+      <ul class="grandi">
+        {menu.map((m) => (
+          <li>
+            {m.voci || m.tipo
+              ? <button type="button" data-vai={m.id}>{m.nome}<svg width="12" height="20" viewBox="0 0 12 20" aria-hidden="true"><path d="M2 2l8 8-8 8" fill="none" stroke="currentColor" stroke-width="2" /></svg></button>
+              : <a href={m.href}>{m.nome}</a>}
+          </li>
+        ))}
+        <li><a href="/contatti/">Contatti</a></li>
+      </ul>
+      <div class="recapiti">
+        <a href={azienda.telefono.href}>{azienda.telefono.testo}</a>
+        <a href={`mailto:${azienda.email}`}>{azienda.email}</a>
+      </div>
+    </div>
+    {menu.filter((m) => m.voci || m.tipo).map((m) => (
+      <div class="faccia sotto-faccia" data-faccia={m.id} inert>
+        <button class="indietro" type="button" data-indietro>
+          <svg width="10" height="16" viewBox="0 0 12 20" aria-hidden="true"><path d="M10 2l-8 8 8 8" fill="none" stroke="currentColor" stroke-width="2.4" /></svg>Menu
+        </button>
+        <p class="testa t-l">{m.nome}</p>
+        {m.tipo === 'mega' ? (
+          <div class="gruppi">
+            {mega.map((d) => (
+              <section>
+                <h3>{d.nome}</h3>
+                <ul>{d.prodotti.map((p) => <li><a href={`/prodotti/${p.slug}/`}>{p.nome}<span class="num">{p.ampere ? `${p.ampere} A` : 'Server e LAN'}</span></a></li>)}</ul>
+              </section>
+            ))}
+            <section><h3>Tutta la gamma</h3><ul>
+              <li><a href="/prodotti/">Tutti i prodotti</a></li><li><a href="/prodotti/inox/">Versioni inox</a></li>
+            </ul></section>
+          </div>
+        ) : (
+          <ul class="medie">{m.voci!.map((v) => <li><a href={v.href}>{v.nome}</a></li>)}</ul>
+        )}
+      </div>
+    ))}
+  </div>
+</div>
+
+<style>
+  .barra { position: sticky; top: 0; z-index: 100; height: var(--nav); color: var(--ink); transition: transform .4s var(--ease-io); }
+  :global(html.giu) .barra:not(.aperta) { transform: translateY(-100%); }
+  .barra::before { content: ''; position: absolute; inset: 0; background: rgb(255 255 255 / .82); -webkit-backdrop-filter: saturate(1.6) blur(18px); backdrop-filter: saturate(1.6) blur(18px); transition: background-color .45s; }
+  .barra.scura { color: #fff; }
+  .barra.scura::before { background: rgb(8 9 9 / .72); }
+  .barra.aperta { color: var(--ink); }
+  .barra.aperta::before { background: #fff; }
+  .riga { view-transition-name: barra; position: relative; z-index: 2; height: 100%; max-width: var(--max); margin-inline: auto; padding-inline: var(--pad); display: flex; align-items: center; gap: 1.5rem; }
+  .logo { flex: none; padding-block: .75rem; margin-right: auto; }
+  .logo :global(svg) { height: 1.3125rem; width: auto; transition: color .45s; }
+  .nav ul { display: flex; }
+  .nav li { position: relative; display: flex; align-items: center; }
+  .nav a { padding: 1rem .95rem; font-size: .9375rem; font-weight: 480; text-decoration: none; position: relative; white-space: nowrap; }
+  .nav a::after { content: ''; position: absolute; left: .95rem; right: .95rem; bottom: .7rem; height: 2px; background: currentColor; transform: scaleX(0); transform-origin: 0 50%; transition: transform .35s var(--ease); }
+  .nav a.attiva::after, .nav li.on a::after { transform: scaleX(1); }
+  .apri { position: absolute; right: -.35rem; top: 50%; translate: 0 -50%; width: 1.5rem; height: 1.5rem; display: grid; place-items: center; opacity: 0; pointer-events: none; }
+  .apri:focus-visible { opacity: 1; }
+  .contatto { min-height: 2.25rem; padding: .35rem .95rem; font-size: .9375rem; gap: .6rem; }
+  .contatto::after { height: .8rem; width: .25rem; }
+  .hamb { display: none; position: relative; width: 2.75rem; height: 2.75rem; margin-right: -.6rem; }
+  .hamb i { position: absolute; left: .65rem; right: .65rem; height: 2px; top: 1rem; background: currentColor; transition: transform .45s var(--ease-io); }
+  .hamb i + i { top: 1.6rem; }
+  .hamb[aria-expanded='true'] i { transform: translateY(.3rem) rotate(45deg); }
+  .hamb[aria-expanded='true'] i + i { transform: translateY(-.3rem) rotate(-45deg); }
+
+  /* Tendina unica: un solo pannello che cambia altezza e contenuto */
+  .tendina { position: absolute; left: 0; right: 0; top: 100%; height: 0; overflow: hidden; background: #fff; color: var(--ink); transition: height .5s var(--ease-io); }
+  .barra.aperta .tendina { box-shadow: inset 0 1px 0 var(--linea); }
+  .pan { position: absolute; left: 0; right: 0; top: 0; max-width: var(--max); margin-inline: auto; padding: 2.75rem var(--pad) 3.25rem; opacity: 0; visibility: hidden; transform: translateY(-.75rem); transition: opacity .2s, transform .5s var(--ease), visibility 0s .2s; }
+  .pan.on { opacity: 1; visibility: visible; transform: none; transition: opacity .4s .12s, transform .6s .08s var(--ease), visibility 0s; }
+  .semplice { display: grid; grid-template-columns: 1fr 22rem 14rem; gap: 2.5rem; align-items: end; }
+  .semplice .voci { align-self: start; }
+  .voci a { display: inline-block; padding: .3rem 0; font-size: 1.75rem; line-height: 1.2; font-weight: 520; letter-spacing: -.02em; text-decoration: none; background: linear-gradient(var(--giallo), var(--giallo)) 0 86% / 0 .5em no-repeat; transition: background-size .45s var(--ease); }
+  .quadro { display: block; aspect-ratio: 16 / 9; overflow: hidden; background: var(--lamiera); }
+  .quadro :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .quadro :global(img.contieni) { object-fit: contain; padding: 1rem; }
+  .frase { font-weight: 480; }
+  .mega { display: grid; grid-template-columns: minmax(0, 1fr) 22rem; gap: 3rem; }
+  .divisioni { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem 2.5rem; align-content: start; }
+  .divisioni h2 { font-size: .875rem; font-weight: 480; letter-spacing: 0; color: var(--grafite); padding-bottom: .6rem; border-bottom: 1px solid var(--linea); margin-bottom: .35rem; line-height: 1.3; }
+  .divisioni li a { display: flex; justify-content: space-between; align-items: baseline; padding: .34rem 0; text-decoration: none; }
+  .divisioni li b { font-size: 1.3125rem; font-weight: 540; letter-spacing: -.015em; line-height: 1.3; background: linear-gradient(var(--giallo), var(--giallo)) 0 82% / 0 .5em no-repeat; transition: background-size .4s var(--ease); }
+  .divisioni li span { font-size: .875rem; color: var(--grafite); }
+  .piedino { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: .25rem 2rem; }
+  .scena { position: relative; background: linear-gradient(var(--lamiera), #fff 88%); min-height: 24rem; }
+  .scena figure { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; opacity: 0; transition: opacity .3s; }
+  .scena figure.on { opacity: 1; }
+  .scena :global(picture) { flex: 1; min-height: 0; padding: 1.25rem 1.25rem 0; transform: translateX(1.25rem); transition: transform .7s var(--ease); display: flex; align-items: flex-end; justify-content: center; }
+  .scena figure.on :global(picture) { transform: none; }
+  .scena :global(img) { width: auto; max-height: 100%; object-fit: contain; min-height: 0; }
+  .scena .piena :global(picture) { padding: 0; }
+  .scena .piena :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .scena figcaption { padding: 1rem 1.25rem 1.1rem; font-size: .9375rem; line-height: 1.35; width: 100%; }
+  @media (hover: hover) {
+    .voci a:hover, .divisioni li a:hover b { background-size: 100% .5em; }
+  }
+  .voci a:focus-visible, .divisioni li a:focus-visible b { background-size: 100% .5em; }
+
+  .velo { position: fixed; inset: 0; z-index: 90; background: rgb(20 23 22 / .34); opacity: 0; pointer-events: none; transition: opacity .4s; }
+  .velo.on { opacity: 1; }
+
+  /* Menu a tutto schermo */
+  .mobile { position: fixed; inset: 0; z-index: 95; background: #fff; color: var(--ink); overflow: hidden; clip-path: inset(0 0 100% 0); visibility: hidden; transition: clip-path .65s var(--ease-io), visibility 0s .65s; padding-top: var(--nav); }
+  .mobile.on { clip-path: inset(0); visibility: visible; transition: clip-path .65s var(--ease-io), visibility 0s; }
+  .binario { position: relative; height: 100%; }
+  .faccia { position: absolute; inset: 0; overflow-y: auto; overscroll-behavior: contain; padding: 1.5rem var(--pad) calc(2rem + env(safe-area-inset-bottom)); transition: transform .55s var(--ease-io), opacity .4s; background: #fff; }
+  .faccia[data-faccia='radice'] { display: flex; flex-direction: column; justify-content: space-between; gap: 2rem; }
+  .binario.dentro .faccia[data-faccia='radice'] { transform: translateX(-25%); opacity: 0; }
+  .sotto-faccia { transform: translateX(100%); visibility: hidden; transition: transform .55s var(--ease-io), visibility 0s .55s; }
+  .sotto-faccia.on { transform: none; visibility: visible; transition: transform .55s var(--ease-io), visibility 0s; }
+  .grandi li { overflow: hidden; }
+  .grandi a, .grandi button { display: flex; width: 100%; justify-content: space-between; align-items: center; padding: .5rem 0; font-size: clamp(2rem, 10vw, 3.25rem); line-height: 1.12; font-weight: 560; letter-spacing: -.03em; text-decoration: none; text-align: left; transform: translateY(100%); transition: transform .7s var(--ease); }
+  .mobile.on .grandi a, .mobile.on .grandi button { transform: none; transition-delay: calc(.16s + var(--i, 0) * .045s); }
+  .grandi li:nth-child(2) { --i: 1; } .grandi li:nth-child(3) { --i: 2; } .grandi li:nth-child(4) { --i: 3; } .grandi li:nth-child(5) { --i: 4; } .grandi li:nth-child(6) { --i: 5; } .grandi li:nth-child(7) { --i: 6; }
+  .recapiti { display: grid; gap: .25rem; }
+  .recapiti a { padding: .5rem 0; font-size: 1.125rem; text-decoration: none; }
+  .indietro { display: inline-flex; align-items: center; gap: .6rem; min-height: 2.75rem; font-weight: 520; }
+  .testa { font-weight: 560; letter-spacing: -.025em; margin: .75rem 0 1.5rem; }
+  .medie a { display: block; padding: .6rem 0; font-size: 1.5rem; font-weight: 500; letter-spacing: -.015em; text-decoration: none; }
+  .gruppi { display: grid; gap: 1.75rem; }
+  .gruppi h3 { font-size: .9375rem; font-weight: 480; letter-spacing: 0; color: var(--grafite); padding-bottom: .5rem; border-bottom: 1px solid var(--linea); }
+  .gruppi a { display: flex; justify-content: space-between; align-items: baseline; padding: .6rem 0; font-size: 1.5rem; font-weight: 540; letter-spacing: -.015em; text-decoration: none; line-height: 1.2; }
+  .gruppi a span { font-size: 1rem; font-weight: 400; color: var(--grafite); letter-spacing: 0; }
+
+  @media (min-width: 960px) { .mobile { display: none; } }
+  @media (max-width: 959px) {
+    .nav, .tendina { display: none; }
+    .hamb { display: block; }
+    .riga { gap: .5rem; }
+    .contatto { display: none; }
+  }
+  @media (min-width: 960px) and (max-width: 1180px) {
+    .nav a { padding-inline: .65rem; font-size: .9rem; } .nav a::after { left: .65rem; right: .65rem; }
+    .riga { gap: 1rem; }
+    .mega { grid-template-columns: minmax(0, 1fr) 16rem; gap: 2rem; } .divisioni { gap: 1.5rem; }
+    .semplice { grid-template-columns: 1fr 18rem 12rem; }
+  }
+</style>
+
+<script>
+  import '../scripts/barra';
+</script>

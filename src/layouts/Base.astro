@@ -1,0 +1,47 @@
+---
+import '../styles/global.css';
+import Barra from '../components/Barra.astro';
+import Piede from '../components/Piede.astro';
+import { azienda } from '../data/azienda';
+interface Props { titolo: string; descrizione: string; og?: string; noindex?: boolean; json?: object[]; prodotto?: string }
+const { titolo, descrizione, og = '/og/lafer.jpg', noindex, json = [] } = Astro.props;
+const canon = new URL(Astro.url.pathname, Astro.site).href;
+const org = {
+  '@context': 'https://schema.org', '@type': 'Organization', '@id': `${azienda.sito}/#organizzazione`,
+  name: azienda.nome, url: azienda.sito, logo: `${azienda.sito}/icona-512.png`, foundingDate: '1979', vatID: `IT${azienda.piva}`,
+  email: azienda.email, telephone: '+390444490562', slogan: 'Power inside power',
+  address: { '@type': 'PostalAddress', streetAddress: azienda.uffici.via, postalCode: azienda.uffici.cap, addressLocality: azienda.uffici.citta, addressRegion: 'VI', addressCountry: 'IT' },
+  sameAs: azienda.social.map((s) => s.url),
+};
+---
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{titolo}</title>
+    <meta name="description" content={descrizione} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canon} />}
+    <meta property="og:type" content="website" /><meta property="og:locale" content="it_IT" /><meta property="og:site_name" content="Lafer Group" />
+    <meta property="og:title" content={titolo} /><meta property="og:description" content={descrizione} />{!noindex && <meta property="og:url" content={canon} />}
+    <meta property="og:image" content={new URL(og, Astro.site).href} /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" /><link rel="icon" href="/favicon.ico" sizes="32x32" /><link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="preload" href="/font/saira.woff2" as="font" type="font/woff2" crossorigin />
+    <slot name="head" />
+    <script is:inline>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('mosso');setTimeout(function(){if(!window.__moto)document.documentElement.classList.remove('mosso')},4000)</script>
+    {[org, ...json].map((j) => <script is:inline type="application/ld+json" set:html={JSON.stringify(j)} />)}
+    <script is:inline type="speculationrules" set:html={JSON.stringify({ prefetch: [{ where: { and: [{ href_matches: '/*' }, { not: { href_matches: '/documenti/*' } }, { not: { href_matches: '/api/*' } }] }, eagerness: 'moderate' }] })} />
+  </head>
+  <body>
+    <a class="skip" href="#contenuto">Vai al contenuto</a>
+    <Barra />
+    <main id="contenuto" tabindex="-1"><slot /></main>
+    <Piede />
+    <script>import '../scripts/moto';</script>
+  </body>
+</html>
+<style is:global>main:focus { outline: none; box-shadow: none; }</style>

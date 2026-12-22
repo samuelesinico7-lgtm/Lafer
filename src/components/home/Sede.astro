@@ -1,0 +1,45 @@
+---
+import Immagine from '../Immagine.astro';
+const numeri = [
+  { v: '1979', t: "l'anno in cui nasce Lafer", conta: 1979, da: 1900 },
+  { v: '26.000', u: 'm²', t: 'di produzione, tutte le fasi in casa', conta: 26000 },
+  { v: '120', pre: 'oltre', t: 'operatori specializzati', conta: 120 },
+  { v: '1000', pre: 'oltre', t: 'commesse ogni mese', conta: 1000 },
+];
+---
+<section class="su-nero sede" data-scura>
+  <div class="wrap testa">
+    <h2 class="t-l" data-parole>Un'azienda in grado di innovare, evolversi e, con un istinto naturale, guardare al futuro.</h2>
+    <div class="lato" data-sale>
+      <p class="muted">Lafer Group realizza armadi per la distribuzione di energia, per l'automazione industriale e sistemi rack. Ogni fase della lavorazione avviene all'interno dell'azienda.</p>
+      <a class="link" href="/azienda/">Scopri l'azienda</a>
+    </div>
+  </div>
+  <figure class="foto" data-espandi><Immagine nome="sede" alt="La sede di Lafer Group a Meledo di Sarego, al crepuscolo" sizes="100vw" /></figure>
+  <dl class="wrap numeri">
+    {numeri.map((n) => (
+      <div>
+        <dt>{n.t}</dt>
+        <dd>{n.pre && <small>{n.pre} </small>}<span class="num" data-conta={n.conta} data-da={n.da}>{n.v}</span>{n.u && <small> {n.u}</small>}</dd>
+      </div>
+    ))}
+  </dl>
+</section>
+<style>
+  .sede { padding-top: var(--sez); }
+  .testa { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); column-gap: 8%; align-items: end; padding-bottom: clamp(3.5rem, 8vw, 8rem); }
+  h2 { font-weight: 520; line-height: 1.06; }
+  .lato .link { margin-top: 1.25rem; }
+  .foto { aspect-ratio: 16 / 9; max-height: 100svh; width: 100%; background: #0b0f1a; }
+  .foto :global(picture) { display: block; height: 100%; }
+  .numeri { display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; gap: 2.5rem 1.5rem; padding-block: clamp(3rem, 6vw, 6rem) var(--sez); }
+  .numeri div { display: flex; flex-direction: column-reverse; justify-content: flex-end; }
+  dd { margin: 0; font-size: clamp(2.75rem, 5.4vw, 5.5rem); font-weight: 560; letter-spacing: -.035em; line-height: 1; white-space: nowrap; }
+  dd small { font-size: .32em; font-weight: 440; letter-spacing: 0; }
+  dt { color: var(--muted); margin-top: .75rem; max-width: 13rem; line-height: 1.4; }
+  @media (max-width: 800px) {
+    .testa { grid-template-columns: 1fr; row-gap: 2.5rem; }
+    .foto { aspect-ratio: 4 / 5; }
+    .numeri { grid-template-columns: 1fr 1fr; justify-content: stretch; }
+  }
+</style>

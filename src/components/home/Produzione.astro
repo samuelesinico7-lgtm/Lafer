@@ -1,0 +1,35 @@
+---
+import Immagine from '../Immagine.astro';
+---
+<section class="su-nero prod" data-scura aria-labelledby="prod-t">
+  <figure class="foto larga" data-espandi><Immagine nome="saldatura-scintille" alt="Scintille durante la lavorazione robotizzata di una lamiera Lafer" sizes="100vw" /></figure>
+  <div class="wrap griglia corpo">
+    <h2 id="prod-t" class="t-xl" data-titolo>Entra lamiera. Esce potenza.</h2>
+    <p class="lead" data-sale>Punzonatura, piegatura, saldatura e verniciatura su impianti robotizzati. Montaggio e controllo affidati a persone specializzate. Tutto nello stesso stabilimento.</p>
+    <a class="link" href="/innovazione/" data-sale>Entra in produzione</a>
+    <figure class="foto a" data-par="7"><Immagine nome="robot" alt="Robot antropomorfo in linea" sizes="(max-width: 760px) 90vw, 55vw" /></figure>
+    <figure class="foto b" data-par="6" data-deriva-mobile><Immagine nome="operatore-2" alt="Operatore Lafer al controllo di una cella robotizzata" sizes="(max-width: 760px) 70vw, 34vw" /></figure>
+    <figure class="foto c" data-par="5"><Immagine nome="punzonatura-2" alt="Testa di punzonatura in lavorazione" sizes="(max-width: 760px) 90vw, 34vw" /></figure>
+  </div>
+</section>
+<style>
+  .prod { padding-bottom: var(--sez); }
+  .larga { height: 100svh; min-height: 30rem; }
+  .larga :global(picture) { display: block; height: 100%; }
+  .larga :global(img) { object-position: 50% 60%; }
+  .corpo { row-gap: clamp(1.5rem, 3vw, 2.5rem); padding-top: clamp(4rem, 9vw, 9rem); align-items: start; }
+  h2 { grid-column: 1 / 9; }
+  .lead { grid-column: 1 / 6; color: var(--muted); }
+  .link { grid-column: 1 / 6; justify-self: start; }
+  .a { grid-column: 6 / 13; grid-row: 2 / 5; aspect-ratio: 4 / 3; margin-top: 1rem; }
+  .b { grid-column: 1 / 5; aspect-ratio: 4 / 5; margin-top: clamp(1rem, 6vw, 7rem); }
+  .c { grid-column: 6 / 11; aspect-ratio: 3 / 2; align-self: end; }
+  .corpo .foto :global(picture) { height: 100%; }
+  @media (max-width: 760px) {
+    .larga { height: 78svh; }
+    h2, .lead, .link { grid-column: 1 / -1; }
+    .a { grid-column: 1 / -1; grid-row: auto; margin-inline: calc(var(--pad) * -1); }
+    .b { grid-column: 1 / 8; margin-top: 0; aspect-ratio: 3 / 4; }
+    .c { grid-column: 8 / 13; aspect-ratio: 3 / 5; }
+  }
+</style>
